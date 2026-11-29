@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Build output
+dist/
+build/
+client/dist/
+server/dist/
+
+# Uploaded / encrypted file material
+storage/files/
+storage/quarantine/
+storage/temp/
+*.enc
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test and coverage output
+coverage/
+.vitest/
+*.lcov
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local databases
+*.db
+*.sqlite

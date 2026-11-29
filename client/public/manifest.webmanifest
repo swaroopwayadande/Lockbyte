@@ -1,0 +1,17 @@
+{
+  "name": "Lockbyte – Secure File Sharing & Threat Detection Platform",
+  "short_name": "Lockbyte",
+  "description": "Share Freely. Protect Relentlessly. Encrypted file sharing, access management and threat detection for teams.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d14",
+  "theme_color": "#090d14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

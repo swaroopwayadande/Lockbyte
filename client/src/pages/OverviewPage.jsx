@@ -1,0 +1,137 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { FileText, FolderOpen, ShieldAlert, AlertOctagon, Link2, ArrowRight, UploadCloud, UsersRound, Activity } from 'lucide-react';
+import StatCard from '../components/dashboard/StatCard';
+import { EventsAreaChart, SeverityChart } from '../components/dashboard/SecurityCharts';
+import { Badge, SeverityBadge } from '../components/common/Badge';
+import { Skeleton, ErrorState, EmptyState } from '../components/common/Feedback';
+import { useResource } from '../hooks/useResource';
+import { platformService } from '../services/platformService';
+import { fileService } from '../services/fileService';
+import { formatBytes, formatDate } from '../utils/format';
+import { useAuth } from '../context/AuthContext';
+import { useUI } from '../context/UIContext';
+
+export default function OverviewPage() {
+  const { user, isAdmin, security } = useAuth();
+  const { toast } = useUI();
+  const navigate = useNavigate();
+  const stats = useResource(() => platformService.securityStats(), []);
+  const files = useResource(() => fileService.list({ limit: 5, scope: 'all' }), []);
+  const overview = useResource(
+    () => (isAdmin ? platformService.adminOverview() : Promise.resolve(null)),
+    [isAdmin]
+  );
+
+  if (stats.error) return <ErrorState message={stats.error} onRetry={stats.reload} />;
+
+  const carrying = stats.data || {};
+  const adminData = overview.data || {};
+  const recentEvents = carrying.recent || [];
+  const greeting = user?.name?.split(' ')[0] || 'there';
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-100">Overview</h1>
+          <p className="mt-1 text-sm text-muted">Welcome back, {greeting}. Here is your workspace at a glance.</p>
+        </div>
+        <div className="flex gap-2">
+          <Link to="/app/files" className="btn-secondary"><FolderOpen className="h-4 w-4" /> Browse files</Link>
+          <Link to="/app/files?upload=1" className="btn-primary"><UploadCloud className="h-4 w-4" /> Upload file</Link>
+        </div>
+      </div>
+
+      {security && !security.malwareScanningEnabled && (
+        <div className="flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+          <AlertOctagon className="mt-0.5 h-4 w-4 shrink-0" />
+          <p><strong className="font-semibold">Development mode:</strong> malware scanning is disabled. Uploads are encrypted but not scanned. Enable ClamAV and set <code className="font-mono">MALWARE_SCANNING_ENABLED=true</code> in production.</p>
+        </div>
+      )}
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.loading ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[108px]" />) : (
+          <>
+            <StatCard icon={ShieldAlert} label="Security events" value={carrying.total} hint="All recorded rule alerts" tone="violet" onClick={() => navigate('/app/security')} />
+            <StatCard icon={AlertOctagon} label="Critical alerts" value={carrying.critical} hint="Requires investigation" tone="red" onClick={() => navigate('/app/security')} />
+            <StatCard icon={Activity} label="Failed logins" value={carrying.failedLogins} hint="Last 30 days" tone="amber" onClick={() => navigate('/app/activity')} />
+            <StatCard icon={FileText} label="Malware blocked" value={carrying.malwareDetections} hint="Rejected uploads" tone="green" />
+          </>
+        )}
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="card p-5 xl:col-span-2">
+          <div className="mb-4 flex items-center justify-between">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-100">Security events over time</h2>
+              <p className="mt-0.5 text-xs text-muted">Rule-based alerts, last 14 days</p>
+            </div>
+            <Badge color="sky">Live data</Badge>
+          </div>
+          {stats.loading ? <Skeleton className="h-56" /> : <EventsAreaChart data={carrying.timeline || []} />}
+        </div>
+        <div className="card p-5">
+          <h2 className="text-sm font-semibold text-slate-100">Alert severity</h2>
+          <p className="mt-0.5 mb-4 text-xs text-muted">Distribution of all events</p>
+          {stats.loading ? <Skeleton className="h-56" /> : <SeverityChart severity={carrying.severity || {}} />}
+        </div>
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="card xl:col-span-2">
+          <div className="flex items-center justify-between border-b border-line px-5 py-4">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-100">Recent security incidents</h2>
+              <p className="mt-0.5 text-xs text-muted">Heuristic alerts generated by backend rules</p>
+            </div>
+            <Link to="/app/security" className="flex items-center gap-1 text-xs text-accent hover:underline">View all <ArrowRight className="h-3.5 w-3.5" /></Link>
+          </div>
+          {stats.loading ? <Skeleton className="m-5 h-40" /> : recentEvents.length === 0 ? (
+            <EmptyState icon={ShieldAlert} title="No security alerts" message="Rule-based detection has not flagged any activity in your workspace." />
+          ) : (
+            <div className="divide-y divide-line/60">
+              {recentEvents.map((event) => (
+                <div key={event._id} className="flex flex-wrap items-center gap-3 px-5 py-3">
+                  <SeverityBadge severity={event.severity} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm text-slate-200">{event.title}</p>
+                    <p className="truncate text-xs text-muted">{event.userEmail || event.ip || 'System'} · {formatDate(event.occurredAt)}</p>
+                  </div>
+                  <Badge color={event.status === 'RESOLVED' ? 'green' : event.status === 'OPEN' ? 'amber' : 'sky'}>{event.status}</Badge>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="card p-5">
+          <h2 className="text-sm font-semibold text-slate-100">Workspace summary</h2>
+          <p className="mt-0.5 mb-5 text-xs text-muted">Aggregated from your organization</p>
+          {overview.loading ? <Skeleton className="h-40" /> : (
+            <div className="space-y-4">
+              {[
+                [UsersRound, 'Team members', adminData.users ?? '—', '/app/team'],
+                [FileText, 'Active files', adminData.files ?? files.data?.total ?? '—', '/app/files'],
+                [FolderOpen, 'Storage used', adminData.storageBytes != null ? formatBytes(adminData.storageBytes) : '—', '/app/files'],
+                [Link2, 'Active share links', adminData.activeLinks ?? '—', '/app/links'],
+              ].map(([Icon, label, value, to]) => (
+                <Link key={label} to={to} className="flex items-center gap-3 rounded-lg border border-line/70 bg-panel2/40 px-3 py-2.5 transition hover:border-accent/30">
+                  <Icon className="h-4 w-4 text-accent" />
+                  <span className="text-xs text-muted">{label}</span>
+                  <span className="ml-auto text-sm font-semibold text-slate-100">{value}</span>
+                </Link>
+              ))}
+              {!isAdmin && <p className="text-[11px] text-slate-600">Admin-only totals are hidden for your role.</p>}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {files.error && <div className="text-xs text-red-400">{files.error}</div>}
+      {!security && (
+        <button onClick={() => toast.info('Loading status', 'Workspace security status is still loading.')} className="sr-only">status</button>
+      )}
+    </div>
+  );
+}
