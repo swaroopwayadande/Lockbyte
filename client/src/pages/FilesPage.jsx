@@ -125,7 +125,7 @@ export default function FilesPage({ mode = 'owned', title = 'My Files', descript
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">{title}</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">{title}</h1>
           <p className="mt-1 text-sm text-muted">{description}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -141,9 +141,9 @@ export default function FilesPage({ mode = 'owned', title = 'My Files', descript
 
       {mode === 'owned' && folders.data?.folders?.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setFolder('root')} className={`badge border ${folder === 'root' ? 'border-accent/40 bg-accent/10 text-sky-300' : 'border-line text-muted hover:text-slate-200'}`}><FolderClosed className="h-3.5 w-3.5" /> Root</button>
+          <button type="button" onClick={() => setFolder('root')} className={`badge border ${folder === 'root' ? 'border-accent/40 bg-accent/10 text-accent' : 'border-line text-muted hover:text-slate-800'}`}><FolderClosed className="h-3.5 w-3.5" /> Root</button>
           {folders.data.folders.map((item) => (
-            <button key={item._id} type="button" onClick={() => setFolder(item._id)} className={`badge border ${folder === item._id ? 'border-accent/40 bg-accent/10 text-sky-300' : 'border-line text-muted hover:text-slate-200'}`}>
+            <button key={item._id} type="button" onClick={() => setFolder(item._id)} className={`badge border ${folder === item._id ? 'border-accent/40 bg-accent/10 text-accent' : 'border-line text-muted hover:text-slate-800'}`}>
               <FolderClosed className="h-3.5 w-3.5" /> {item.name}
             </button>
           ))}
@@ -154,7 +154,7 @@ export default function FilesPage({ mode = 'owned', title = 'My Files', descript
         <SearchInput value={search} onChange={setSearch} placeholder="Search files by name…" className="min-w-[220px] flex-1" />
         {mode === 'owned' && (
           <div className="flex items-center gap-2 rounded-lg border border-line bg-panel2/40 px-3 text-xs text-muted">
-            <Star className="h-3.5 w-3.5 text-amber-300" /> {files.data?.files?.filter((f) => f.isStarred).length || 0} starred on this page
+            <Star className="h-3.5 w-3.5 text-amber-700" /> {files.data?.files?.filter((f) => f.isStarred).length || 0} starred on this page
           </div>
         )}
       </div>

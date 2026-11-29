@@ -10,7 +10,7 @@ export default function Pagination({ page = 1, pages = 1, total = 0, onChange })
           type="button"
           disabled={page <= 1}
           onClick={() => onChange(page - 1)}
-          className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-slate-300 transition hover:bg-white/5 disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
         >
           <ChevronLeft className="h-3.5 w-3.5" /> Previous
         </button>
@@ -18,7 +18,7 @@ export default function Pagination({ page = 1, pages = 1, total = 0, onChange })
           type="button"
           disabled={page >= pages}
           onClick={() => onChange(page + 1)}
-          className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-slate-300 transition hover:bg-white/5 disabled:opacity-40"
+          className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
         >
           Next <ChevronRight className="h-3.5 w-3.5" />
         </button>

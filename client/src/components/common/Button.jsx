@@ -1,10 +1,10 @@
 import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {
-  primary: 'bg-accent text-slate-950 hover:bg-sky-300',
-  secondary: 'border border-line bg-panel2 text-slate-200 hover:bg-slate-700/40',
-  danger: 'bg-red-500/15 text-red-300 hover:bg-red-500/25',
-  ghost: 'text-muted hover:bg-white/5 hover:text-slate-100',
+  primary: 'bg-accent text-white shadow-soft hover:brightness-110 active:brightness-95',
+  secondary: 'border border-line bg-panel2 text-slate-800 hover:bg-slate-100',
+  danger: 'bg-red-500/15 text-red-700 hover:bg-red-500/25',
+  ghost: 'text-muted hover:bg-slate-100 hover:text-slate-900',
 };
 
 export default function Button({

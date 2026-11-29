@@ -32,30 +32,30 @@ export default function FileTable({
                     <FileIcon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium text-slate-200 group-hover:text-sky-300" title={file.originalName}>{file.originalName}</span>
+                    <span className="block truncate text-sm font-medium text-slate-800 group-hover:text-accent" title={file.originalName}>{file.originalName}</span>
                     <span className="block text-[11px] text-muted uppercase">{file.extension}</span>
                   </span>
                 </button>
               </td>
-              {showOwner && <td className="td"><span className="block max-w-[160px] truncate text-xs text-slate-300">{file.ownerId?.name || '—'}</span><span className="block max-w-[160px] truncate text-[11px] text-muted">{file.ownerId?.email}</span></td>}
-              <td className="td whitespace-nowrap text-xs text-slate-300">{formatBytes(file.size)}</td>
+              {showOwner && <td className="td"><span className="block max-w-[160px] truncate text-xs text-slate-700">{file.ownerId?.name || '—'}</span><span className="block max-w-[160px] truncate text-[11px] text-muted">{file.ownerId?.email}</span></td>}
+              <td className="td whitespace-nowrap text-xs text-slate-700">{formatBytes(file.size)}</td>
               <td className="td"><Badge className="uppercase">{file.extension}</Badge></td>
               <td className="td"><StatusBadge status={file.status} /></td>
               <td className="td whitespace-nowrap text-xs text-muted">{formatDate(file.createdAt)}</td>
               <td className="td">
                 <div className="flex items-center justify-end gap-0.5">
                   {onStar && (
-                    <button onClick={() => onStar(file)} title={file.isStarred ? 'Unstar' : 'Star'} className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-amber-300">
-                      <Star className={`h-4 w-4 ${file.isStarred ? 'fill-amber-300 text-amber-300' : ''}`} />
+                    <button onClick={() => onStar(file)} title={file.isStarred ? 'Unstar' : 'Star'} className="rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-amber-700">
+                      <Star className={`h-4 w-4 ${file.isStarred ? 'fill-amber-300 text-amber-700' : ''}`} />
                     </button>
                   )}
-                  {onDownload && <button onClick={() => onDownload(file)} title="Download" className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-sky-300"><Download className="h-4 w-4" /></button>}
-                  {onOpen && <button onClick={() => onOpen(file)} title="Details" className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-slate-100"><Eye className="h-4 w-4" /></button>}
-                  {onShare && <button onClick={() => onShare(file)} title="Share" className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-sky-300"><Share2 className="h-4 w-4" /></button>}
-                  {onLink && <button onClick={() => onLink(file)} title="Create share link" className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-violet-300"><Link2 className="h-4 w-4" /></button>}
-                  {onRename && <button onClick={() => onRename(file)} title="Rename" className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-slate-100"><Pencil className="h-4 w-4" /></button>}
-                  {onDelete && <button onClick={() => onDelete(file)} title="Delete" className="rounded-md p-1.5 text-muted hover:bg-red-500/10 hover:text-red-300"><Trash2 className="h-4 w-4" /></button>}
-                  {!onDelete && !onShare && <span className="p-1.5 text-slate-700"><MoreHorizontal className="h-4 w-4" /></span>}
+                  {onDownload && <button onClick={() => onDownload(file)} title="Download" className="rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-accent"><Download className="h-4 w-4" /></button>}
+                  {onOpen && <button onClick={() => onOpen(file)} title="Details" className="rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-slate-900"><Eye className="h-4 w-4" /></button>}
+                  {onShare && <button onClick={() => onShare(file)} title="Share" className="rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-accent"><Share2 className="h-4 w-4" /></button>}
+                  {onLink && <button onClick={() => onLink(file)} title="Create share link" className="rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-violet-700"><Link2 className="h-4 w-4" /></button>}
+                  {onRename && <button onClick={() => onRename(file)} title="Rename" className="rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-slate-900"><Pencil className="h-4 w-4" /></button>}
+                  {onDelete && <button onClick={() => onDelete(file)} title="Delete" className="rounded-md p-1.5 text-muted hover:bg-red-500/10 hover:text-red-700"><Trash2 className="h-4 w-4" /></button>}
+                  {!onDelete && !onShare && <span className="p-1.5 text-slate-600"><MoreHorizontal className="h-4 w-4" /></span>}
                 </div>
               </td>
             </tr>

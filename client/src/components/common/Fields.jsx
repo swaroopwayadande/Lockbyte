@@ -5,7 +5,7 @@ export function Field({ label, hint, error, children, className = '' }) {
     <label className={`block ${className}`}>
       {label && <span className="label">{label}</span>}
       {children}
-      {error ? <span className="mt-1 block text-xs text-red-400">{error}</span> : hint ? <span className="mt-1 block text-xs text-muted">{hint}</span> : null}
+      {error ? <span className="mt-1 block text-xs text-red-700">{error}</span> : hint ? <span className="mt-1 block text-xs text-muted">{hint}</span> : null}
     </label>
   );
 }

@@ -22,6 +22,10 @@ src/
 └── test/             setup and component tests
 ```
 
+## Visual design
+
+Lockbyte uses a light, warm interface by default: an off-white canvas, white surfaces, soft borders and a calm teal accent. Semantic colors are defined as CSS variables in `tailwind.config.js` and `index.css`, so the palette can be rethemed in one place. The typeface is Plus Jakarta Sans with JetBrains Mono for identifiers.
+
 ## Security posture
 
 - Tokens are never written to localStorage. All auth material lives in HttpOnly cookies managed by the browser.

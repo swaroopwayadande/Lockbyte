@@ -3,10 +3,10 @@ import { ArrowUpRight } from 'lucide-react';
 export default function StatCard({ icon: Icon, label, value, hint, tone = 'accent', onClick }) {
   const tones = {
     accent: 'text-accent bg-accent/10 border-accent/20',
-    green: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-    red: 'text-red-400 bg-red-500/10 border-red-500/20',
-    amber: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-    violet: 'text-violet-400 bg-violet-500/10 border-violet-500/20',
+    green: 'text-emerald-700 bg-emerald-500/10 border-emerald-500/20',
+    red: 'text-red-700 bg-red-500/10 border-red-500/20',
+    amber: 'text-amber-700 bg-amber-500/10 border-amber-500/20',
+    violet: 'text-violet-700 bg-violet-500/10 border-violet-500/20',
   };
   const Wrapper = onClick ? 'button' : 'div';
   return (
@@ -20,10 +20,10 @@ export default function StatCard({ icon: Icon, label, value, hint, tone = 'accen
       </div>
       <div className="min-w-0 flex-1">
         <p className="truncate text-xs font-medium text-muted">{label}</p>
-        <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-100">{value ?? '—'}</p>
+        <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">{value ?? '—'}</p>
         {hint && <p className="mt-1 truncate text-[11px] text-slate-500">{hint}</p>}
       </div>
-      {onClick && <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-600" />}
+      {onClick && <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-500" />}
     </Wrapper>
   );
 }

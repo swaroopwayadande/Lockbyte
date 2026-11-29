@@ -6,10 +6,10 @@ import Modal from '../components/common/Modal';
 const UIContext = createContext(null);
 
 const TOAST_STYLE = {
-  success: { icon: CheckCircle2, cls: 'text-emerald-400 border-emerald-500/30' },
-  error: { icon: XCircle, cls: 'text-red-400 border-red-500/30' },
-  warning: { icon: AlertTriangle, cls: 'text-amber-400 border-amber-500/30' },
-  info: { icon: Info, cls: 'text-sky-400 border-sky-500/30' },
+  success: { icon: CheckCircle2, cls: 'text-emerald-700 border-emerald-500/30' },
+  error: { icon: XCircle, cls: 'text-red-700 border-red-500/30' },
+  warning: { icon: AlertTriangle, cls: 'text-amber-700 border-amber-500/30' },
+  info: { icon: Info, cls: 'text-sky-700 border-sky-500/30' },
 };
 
 export function UIProvider({ children }) {
@@ -56,10 +56,10 @@ export function UIProvider({ children }) {
             <div key={item.id} className={`pointer-events-auto flex animate-slide-up items-start gap-3 rounded-xl border bg-panel2/95 p-3.5 shadow-card backdrop-blur ${style.cls}`} role="status">
               <Icon className="mt-0.5 h-4 w-4 shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-slate-100">{item.title}</p>
+                <p className="text-sm font-semibold text-slate-900">{item.title}</p>
                 {item.message && <p className="mt-0.5 break-words text-xs text-muted">{item.message}</p>}
               </div>
-              <button aria-label="Dismiss notification" onClick={() => dismiss(item.id)} className="text-slate-500 hover:text-slate-200">
+              <button aria-label="Dismiss notification" onClick={() => dismiss(item.id)} className="text-slate-500 hover:text-slate-800">
                 <X className="h-4 w-4" />
               </button>
             </div>

@@ -47,19 +47,19 @@ export default function ShareLinkPage() {
     <div className="flex min-h-screen items-center justify-center bg-base px-4 py-10">
       <div className="w-full max-w-lg">
         <div className="mb-6 flex items-center justify-center gap-2">
-          <Logo size={26} className="text-accent" /><span className="text-base font-semibold text-slate-100">Lockbyte</span>
+          <Logo size={26} className="text-accent" /><span className="text-base font-semibold text-slate-900">Lockbyte</span>
         </div>
         <div className="card p-6">
           {metadata.loading ? (
             <div className="space-y-4"><div className="skeleton h-8 w-2/3" /><div className="skeleton h-20" /><div className="skeleton h-10" /></div>
           ) : metadata.error ? (
-            <div className="py-8 text-center"><AlertTriangle className="mx-auto h-8 w-8 text-red-400" /><h1 className="mt-4 text-lg font-semibold text-slate-100">Link unavailable</h1><p className="mt-2 text-sm text-muted">{metadata.error}</p></div>
+            <div className="py-8 text-center"><AlertTriangle className="mx-auto h-8 w-8 text-red-700" /><h1 className="mt-4 text-lg font-semibold text-slate-900">Link unavailable</h1><p className="mt-2 text-sm text-muted">{metadata.error}</p></div>
           ) : (
             <>
               <div className="flex items-start gap-4">
                 <div className="rounded-xl border border-line bg-panel2 p-3 text-accent"><FileText className="h-6 w-6" /></div>
                 <div className="min-w-0 flex-1">
-                  <h1 className="break-words text-lg font-semibold text-slate-100">{data.file?.name || 'File no longer available'}</h1>
+                  <h1 className="break-words text-lg font-semibold text-slate-900">{data.file?.name || 'File no longer available'}</h1>
                   <p className="mt-1 text-xs text-muted">{data.file ? `${formatBytes(data.file.size)} · ${data.file.extension.toUpperCase()}` : 'The owner may have removed it.'}</p>
                 </div>
                 <Badge color={data.state === 'ACTIVE' ? 'green' : 'red'}>{data.state?.replaceAll('_', ' ')}</Badge>
@@ -69,7 +69,7 @@ export default function ShareLinkPage() {
                 <Clock className="h-4 w-4" /> Expires {formatDate(data.expiresAt)}
               </div>
 
-              {error && <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-xs text-red-300">{error}</div>}
+              {error && <div className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-xs text-red-700">{error}</div>}
 
               {data.state === 'ACTIVE' && (
                 <div className="mt-6 space-y-4">
@@ -83,14 +83,14 @@ export default function ShareLinkPage() {
                 </div>
               )}
               {data.state !== 'ACTIVE' && (
-                <div className="mt-6 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+                <div className="mt-6 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-800">
                   This link is no longer valid. Ask the owner for a new one.
                 </div>
               )}
             </>
           )}
         </div>
-        <p className="mt-5 text-center text-[11px] text-slate-600">Shared securely through Lockbyte · token-gated access, never a public file URL</p>
+        <p className="mt-5 text-center text-[11px] text-slate-500">Shared securely through Lockbyte · token-gated access, never a public file URL</p>
       </div>
     </div>
   );

@@ -1,48 +1,81 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Lockbyte light theme: warm paper background, calm teal accent. */
+:root {
+  --lb-base: 247 248 245;
+  --lb-sidebar: 255 255 255;
+  --lb-panel: 255 255 255;
+  --lb-panel2: 248 250 249;
+  --lb-line: 224 230 226;
+  --lb-muted: 100 116 110;
+  --lb-accent: 15 118 110;
+  --lb-accent-soft: 204 251 241;
+  color-scheme: light;
+}
 
 @layer base {
   * { @apply border-line; }
   html, body, #root { @apply h-full; }
   body {
-    @apply bg-base text-slate-200 antialiased font-sans;
+    @apply bg-base text-slate-800 antialiased font-sans;
     margin: 0;
     overflow-x: hidden;
+    font-feature-settings: 'cv11', 'ss01';
   }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { @apply bg-line rounded-full; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-600; }
+  ::-webkit-scrollbar-thumb { @apply rounded-full bg-slate-300; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
   input, select, textarea, button { font: inherit; }
+  ::selection { @apply bg-accent/20 text-slate-900; }
 }
 
 @layer components {
-  .card { @apply rounded-xl border border-line bg-panel shadow-card; }
-  .input {
-    @apply w-full rounded-lg border border-line bg-base/70 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500
-    outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/10;
+  .card {
+    @apply rounded-2xl border border-line bg-panel shadow-card;
   }
-  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-slate-800
+    placeholder:text-slate-400 outline-none transition
+    focus:border-accent/50 focus:ring-4 focus:ring-accent/10;
+  }
+  .label {
+    @apply mb-2 block text-[11px] font-semibold uppercase tracking-[.08em] text-muted;
+  }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition
     disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .btn-primary { @apply btn bg-accent text-slate-950 hover:bg-sky-300; }
-  .btn-secondary { @apply btn border border-line bg-panel2 text-slate-200 hover:bg-slate-700/40; }
-  .btn-danger { @apply btn bg-red-500/15 text-red-300 hover:bg-red-500/25; }
-  .btn-ghost { @apply btn text-muted hover:bg-white/5 hover:text-slate-100; }
-  .badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium; }
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-soft hover:brightness-110 active:brightness-95;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-white text-slate-700 shadow-sm hover:bg-slate-50 hover:border-slate-300;
+  }
+  .btn-danger {
+    @apply btn bg-red-50 text-red-700 hover:bg-red-100;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:bg-slate-100 hover:text-slate-800;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
   .table-wrap { @apply w-full overflow-x-auto; }
   .table { @apply w-full min-w-[640px] border-collapse text-sm; }
-  .th { @apply whitespace-nowrap border-b border-line px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted; }
-  .td { @apply border-b border-line/60 px-4 py-3 align-middle; }
-  .tr-hover { @apply transition-colors hover:bg-white/[.025]; }
-  .skeleton { @apply relative overflow-hidden rounded bg-white/5; }
+  .th {
+    @apply whitespace-nowrap border-b border-line px-4 py-3 text-left text-[11px] font-semibold
+    uppercase tracking-[.08em] text-muted;
+  }
+  .td { @apply border-b border-line/70 px-4 py-3 align-middle; }
+  .tr-hover { @apply transition-colors hover:bg-slate-50; }
+  .skeleton { @apply relative overflow-hidden rounded-lg bg-slate-200/70; }
   .skeleton::after {
     content: ''; @apply absolute inset-0 -translate-x-full;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.05), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
     animation: shimmer 1.5s infinite;
   }
 }

@@ -37,7 +37,7 @@ export default function NotificationsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">Notifications</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Notifications</h1>
           <p className="mt-1 text-sm text-muted">Real-time alerts delivered over authenticated Socket.IO connections.</p>
         </div>
         <div className="flex gap-2">
@@ -55,20 +55,20 @@ export default function NotificationsPage() {
               const Icon = ICONS[item.type] || Bell;
               return (
                 <div key={item._id} className={`flex items-start gap-4 px-5 py-4 ${item.read ? '' : 'bg-accent/[.03]'}`}>
-                  <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${item.type.includes('SECURITY') || item.type.includes('MALWARE') ? 'border-red-500/30 bg-red-500/10 text-red-300' : 'border-sky-500/30 bg-sky-500/10 text-sky-300'}`}>
+                  <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${item.type.includes('SECURITY') || item.type.includes('MALWARE') ? 'border-red-500/30 bg-red-500/10 text-red-700' : 'border-sky-500/30 bg-sky-500/10 text-sky-700'}`}>
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-medium text-slate-200">{item.title}</p>
+                      <p className="text-sm font-medium text-slate-800">{item.title}</p>
                       {!item.read && <Badge color="sky">New</Badge>}
                     </div>
                     <p className="mt-1 break-words text-xs leading-relaxed text-muted">{item.message}</p>
-                    <p className="mt-1.5 text-[11px] text-slate-600" title={formatDate(item.createdAt)}>{timeAgo(item.createdAt)}</p>
+                    <p className="mt-1.5 text-[11px] text-slate-500" title={formatDate(item.createdAt)}>{timeAgo(item.createdAt)}</p>
                   </div>
                   <div className="flex shrink-0 gap-1">
-                    {!item.read && <button onClick={() => safeRun(() => markRead(item._id), 'Marked as read')} className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-sky-300" title="Mark as read"><CheckCheck className="h-4 w-4" /></button>}
-                    <button onClick={() => safeRun(() => removeNotification(item._id), 'Notification removed')} className="rounded-md p-1.5 text-muted hover:bg-red-500/10 hover:text-red-300" title="Delete"><Trash2 className="h-4 w-4" /></button>
+                    {!item.read && <button onClick={() => safeRun(() => markRead(item._id), 'Marked as read')} className="rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-sky-700" title="Mark as read"><CheckCheck className="h-4 w-4" /></button>}
+                    <button onClick={() => safeRun(() => removeNotification(item._id), 'Notification removed')} className="rounded-md p-1.5 text-muted hover:bg-red-500/10 hover:text-red-700" title="Delete"><Trash2 className="h-4 w-4" /></button>
                   </div>
                 </div>
               );

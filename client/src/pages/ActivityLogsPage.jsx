@@ -31,7 +31,7 @@ export default function ActivityLogsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">Activity Logs</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Activity Logs</h1>
           <p className="mt-1 text-sm text-muted">Append-only audit trail of sensitive operations across your organization.</p>
         </div>
         <div className="flex gap-2">
@@ -59,9 +59,9 @@ export default function ActivityLogsPage() {
               {logs.data.logs.map((log) => (
                 <tr key={log._id} className="tr-hover">
                   <td className="td whitespace-nowrap text-xs text-muted">{formatDate(log.happenedAt)}</td>
-                  <td className="td"><span className="font-mono text-xs text-slate-200">{log.action.replaceAll('_', ' ')}</span></td>
-                  <td className="td"><span className="block max-w-[180px] truncate text-xs text-slate-300">{log.userEmail || 'System'}</span></td>
-                  <td className="td"><span className="block max-w-[180px] truncate text-xs text-slate-300">{log.resourceType || '—'}</span><span className="block max-w-[180px] truncate font-mono text-[10px] text-muted">{log.resourceId || ''}</span></td>
+                  <td className="td"><span className="font-mono text-xs text-slate-800">{log.action.replaceAll('_', ' ')}</span></td>
+                  <td className="td"><span className="block max-w-[180px] truncate text-xs text-slate-700">{log.userEmail || 'System'}</span></td>
+                  <td className="td"><span className="block max-w-[180px] truncate text-xs text-slate-700">{log.resourceType || '—'}</span><span className="block max-w-[180px] truncate font-mono text-[10px] text-muted">{log.resourceId || ''}</span></td>
                   <td className="td"><Badge color={log.result === 'success' ? 'green' : 'red'}>{log.result}</Badge></td>
                   <td className="td font-mono text-[11px] text-muted">{log.ip || '—'}</td>
                 </tr>

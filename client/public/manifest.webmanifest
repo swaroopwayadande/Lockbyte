@@ -4,8 +4,8 @@
   "description": "Share Freely. Protect Relentlessly. Encrypted file sharing, access management and threat detection for teams.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090d14",
-  "theme_color": "#090d14",
+  "background_color": "#f7f8f5",
+  "theme_color": "#f7f8f5",
   "icons": [
     {
       "src": "/favicon.svg",

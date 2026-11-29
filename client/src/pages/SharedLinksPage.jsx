@@ -28,10 +28,10 @@ export default function SharedLinksPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-slate-100">Shared Links</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-slate-900">Shared Links</h1>
         <p className="mt-1 text-sm text-muted">Expiring, password-protected links created for your files.</p>
       </div>
-      <div className="flex items-start gap-3 rounded-lg border border-sky-500/20 bg-sky-500/5 px-4 py-3 text-xs text-sky-200">
+      <div className="flex items-start gap-3 rounded-lg border border-sky-500/20 bg-sky-500/5 px-4 py-3 text-xs text-sky-800">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
         <p>Only a hash of each link token is stored. The full token is shown once when the link is created and cannot be recovered later.</p>
       </div>
@@ -46,13 +46,13 @@ export default function SharedLinksPage() {
               <tbody>
                 {links.data.links.map((link) => (
                   <tr key={link.id} className="tr-hover">
-                    <td className="td"><p className="max-w-[240px] truncate text-sm text-slate-200" title={link.fileName}>{link.fileName}</p><p className="text-[11px] text-muted">Created {timeAgo(link.createdAt)}</p></td>
+                    <td className="td"><p className="max-w-[240px] truncate text-sm text-slate-800" title={link.fileName}>{link.fileName}</p><p className="text-[11px] text-muted">Created {timeAgo(link.createdAt)}</p></td>
                     <td className="td"><StatusBadge status={link.revokedAt ? 'REVOKED' : link.isActive ? 'ACTIVE' : 'EXPIRED'} /></td>
                     <td className="td whitespace-nowrap text-xs text-muted"><Clock className="mr-1 inline h-3.5 w-3.5" />{formatDate(link.expiresAt)}</td>
-                    <td className="td text-xs text-slate-300"><Download className="mr-1 inline h-3.5 w-3.5" />{link.downloadCount}{link.maxDownloads ? ` / ${link.maxDownloads}` : ''}</td>
+                    <td className="td text-xs text-slate-700"><Download className="mr-1 inline h-3.5 w-3.5" />{link.downloadCount}{link.maxDownloads ? ` / ${link.maxDownloads}` : ''}</td>
                     <td className="td"><Badge color={link.hasPassword ? 'green' : 'slate'}>{link.hasPassword ? 'Password' : 'Open'}</Badge></td>
                     <td className="td">
-                      <button onClick={() => revoke(link)} disabled={Boolean(link.revokedAt)} className="rounded-md p-1.5 text-muted hover:bg-red-500/10 hover:text-red-300 disabled:opacity-40" title="Revoke link"><Trash2 className="h-4 w-4" /></button>
+                      <button onClick={() => revoke(link)} disabled={Boolean(link.revokedAt)} className="rounded-md p-1.5 text-muted hover:bg-red-500/10 hover:text-red-700 disabled:opacity-40" title="Revoke link"><Trash2 className="h-4 w-4" /></button>
                     </td>
                   </tr>
                 ))}

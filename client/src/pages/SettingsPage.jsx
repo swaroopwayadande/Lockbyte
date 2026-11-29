@@ -16,7 +16,7 @@ function Panel({ icon: Icon, title, subtitle, children }) {
     <section className="card p-5">
       <div className="mb-5 flex items-start gap-3 border-b border-line pb-4">
         <div className="rounded-lg border border-line bg-panel2 p-2 text-accent"><Icon className="h-4 w-4" /></div>
-        <div><h2 className="text-sm font-semibold text-slate-100">{title}</h2>{subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}</div>
+        <div><h2 className="text-sm font-semibold text-slate-900">{title}</h2>{subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}</div>
       </div>
       {children}
     </section>
@@ -75,31 +75,31 @@ export default function SettingsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-slate-100">Settings</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-slate-900">Settings</h1>
         <p className="mt-1 text-sm text-muted">Manage your profile, security preferences and organization policy.</p>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-2">
         <Panel icon={UserRound} title="Your profile" subtitle="Identity within your organization">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-700 text-lg font-semibold text-slate-100">{initials(user?.name)}</div>
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-200 text-lg font-semibold text-slate-900">{initials(user?.name)}</div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-slate-100">{user?.name}</p>
+              <p className="truncate text-sm font-semibold text-slate-900">{user?.name}</p>
               <p className="truncate text-xs text-muted">{user?.email}</p>
               <div className="mt-1 flex items-center gap-2"><RoleBadge role={user?.role} /><Badge color={user?.status === 'active' ? 'green' : 'red'}>{user?.status}</Badge></div>
             </div>
           </div>
           <dl className="mt-5 space-y-2 border-t border-line pt-4 text-xs">
-            <div className="flex justify-between gap-4"><dt className="text-muted">Organization</dt><dd className="truncate text-slate-200">{organization?.name || '—'}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-muted">Member since</dt><dd className="text-slate-200">{formatDate(user?.createdAt, false)}</dd></div>
-            <div className="flex justify-between gap-4"><dt className="text-muted">Last login</dt><dd className="text-slate-200">{formatDate(user?.lastLoginAt)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted">Organization</dt><dd className="truncate text-slate-800">{organization?.name || '—'}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted">Member since</dt><dd className="text-slate-800">{formatDate(user?.createdAt, false)}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-muted">Last login</dt><dd className="text-slate-800">{formatDate(user?.lastLoginAt)}</dd></div>
           </dl>
         </Panel>
 
         <Panel icon={ShieldCheck} title="Multi-factor authentication" subtitle="TOTP codes with single-use recovery codes">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm text-slate-200">{user?.mfaEnabled ? 'MFA is enabled' : 'MFA is not enabled'}</p>
+              <p className="text-sm text-slate-800">{user?.mfaEnabled ? 'MFA is enabled' : 'MFA is not enabled'}</p>
               <p className="mt-1 text-xs text-muted">{user?.mfaEnabled ? 'A code is required on every sign-in.' : 'Protect your account with an authenticator app.'}</p>
             </div>
             <Badge color={user?.mfaEnabled ? 'green' : 'amber'} dot>{user?.mfaEnabled ? 'Protected' : 'Not protected'}</Badge>
@@ -135,11 +135,11 @@ export default function SettingsPage() {
             <Field label="Organization name"><Input disabled={!isAdmin} value={orgForm.name} onChange={(e) => setOrgForm({ ...orgForm, name: e.target.value })} /></Field>
             <label className="flex items-center gap-3 rounded-lg border border-line bg-panel2/40 p-3">
               <input type="checkbox" disabled={!isAdmin} checked={Boolean(orgForm.allowEmployeeSharing)} onChange={(e) => setOrgForm({ ...orgForm, allowEmployeeSharing: e.target.checked })} className="h-4 w-4 accent-sky-400" />
-              <span><span className="block text-xs text-slate-200">Employees may share files</span><span className="block text-[11px] text-muted">Direct sharing with teammates</span></span>
+              <span><span className="block text-xs text-slate-800">Employees may share files</span><span className="block text-[11px] text-muted">Direct sharing with teammates</span></span>
             </label>
             <label className="flex items-center gap-3 rounded-lg border border-line bg-panel2/40 p-3">
               <input type="checkbox" disabled={!isAdmin} checked={Boolean(orgForm.allowExternalLinks)} onChange={(e) => setOrgForm({ ...orgForm, allowExternalLinks: e.target.checked })} className="h-4 w-4 accent-sky-400" />
-              <span><span className="block text-xs text-slate-200">Allow expiring share links</span><span className="block text-[11px] text-muted">Token-based external access</span></span>
+              <span><span className="block text-xs text-slate-800">Allow expiring share links</span><span className="block text-[11px] text-muted">Token-based external access</span></span>
             </label>
             {isAdmin && <div><Button variant="primary" loading={busy} onClick={() => run(async () => {
               await platformService.updateOrganization(orgForm);
@@ -157,7 +157,7 @@ export default function SettingsPage() {
             ['Detection cache', security?.cacheFallback ? 'In-process fallback' : 'Redis', !security?.cacheFallback],
           ].map(([label, value, ok]) => (
             <div key={label} className="rounded-lg border border-line bg-panel2/40 p-3">
-              <div className="flex items-center gap-2"><CheckCircle2 className={`h-4 w-4 ${ok ? 'text-emerald-400' : 'text-amber-400'}`} /><span className="text-xs text-slate-200">{label}</span></div>
+              <div className="flex items-center gap-2"><CheckCircle2 className={`h-4 w-4 ${ok ? 'text-emerald-700' : 'text-amber-700'}`} /><span className="text-xs text-slate-800">{label}</span></div>
               <p className="mt-2 text-[11px] text-muted">{value}</p>
             </div>
           ))}
@@ -169,7 +169,7 @@ export default function SettingsPage() {
           {setup?.qrCodeDataUrl && <div className="flex justify-center rounded-lg border border-line bg-white p-4"><img src={setup.qrCodeDataUrl} alt="Authenticator QR code" className="h-44 w-44" /></div>}
           <div className="rounded-lg border border-line bg-base/50 p-3">
             <p className="text-[10px] uppercase tracking-wide text-muted">Manual entry key</p>
-            <div className="mt-1 flex items-center gap-2"><code className="min-w-0 flex-1 break-all font-mono text-xs text-slate-200">{setup?.secret}</code><button onClick={() => navigator.clipboard?.writeText(setup?.secret || '')} className="text-muted hover:text-slate-100" aria-label="Copy secret"><Copy className="h-4 w-4" /></button></div>
+            <div className="mt-1 flex items-center gap-2"><code className="min-w-0 flex-1 break-all font-mono text-xs text-slate-800">{setup?.secret}</code><button onClick={() => navigator.clipboard?.writeText(setup?.secret || '')} className="text-muted hover:text-slate-900" aria-label="Copy secret"><Copy className="h-4 w-4" /></button></div>
           </div>
           <Field label="Verification code"><Input autoFocus inputMode="numeric" value={code} onChange={(e) => setCode(e.target.value)} placeholder="000000" className="text-center font-mono tracking-[.3em]" /></Field>
         </div>
@@ -177,7 +177,7 @@ export default function SettingsPage() {
 
       <Modal open={Boolean(recovery)} onClose={() => setRecovery(null)} title="Save your recovery codes" subtitle="Each code can be used once. Store them somewhere safe." size="sm" footer={<><Button onClick={copyCodes}><Copy className="h-4 w-4" /> Copy</Button><Button variant="primary" onClick={() => setRecovery(null)}>I've saved them</Button></>}>
         <div className="grid grid-cols-2 gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
-          {recovery?.recoveryCodes.map((item) => <code key={item} className="font-mono text-sm text-amber-200">{item}</code>)}
+          {recovery?.recoveryCodes.map((item) => <code key={item} className="font-mono text-sm text-amber-800">{item}</code>)}
         </div>
       </Modal>
     </div>

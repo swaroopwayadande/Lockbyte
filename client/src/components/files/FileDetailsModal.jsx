@@ -78,7 +78,7 @@ export default function FileDetailsModal({ file, open, onClose, onChanged, initi
     <Modal open={open} onClose={onClose} title={f?.originalName || 'File details'} subtitle={f ? `${formatBytes(f.size)} · ${f.extension.toUpperCase()} · uploaded ${formatDate(f.createdAt)}` : ''} size="lg">
       <div className="mb-5 flex gap-1 border-b border-line">
         {TABS.map(({ id, label, icon: Icon }) => (
-          <button key={id} type="button" onClick={() => setTab(id)} className={`-mb-px flex items-center gap-2 border-b-2 px-3 py-2.5 text-xs font-medium transition ${tab === id ? 'border-accent text-sky-300' : 'border-transparent text-muted hover:text-slate-200'}`}>
+          <button key={id} type="button" onClick={() => setTab(id)} className={`-mb-px flex items-center gap-2 border-b-2 px-3 py-2.5 text-xs font-medium transition ${tab === id ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-slate-800'}`}>
             <Icon className="h-4 w-4" /> {label}
           </button>
         ))}
@@ -97,7 +97,7 @@ export default function FileDetailsModal({ file, open, onClose, onChanged, initi
             ].map(([label, value]) => (
               <div key={label} className="rounded-lg border border-line bg-panel2/40 px-3 py-2.5">
                 <p className="text-[10px] uppercase tracking-wide text-muted">{label}</p>
-                <p className="mt-1 break-all text-xs text-slate-200">{value}</p>
+                <p className="mt-1 break-all text-xs text-slate-800">{value}</p>
               </div>
             ))}
           </div>
@@ -122,13 +122,13 @@ export default function FileDetailsModal({ file, open, onClose, onChanged, initi
       {tab === 'sharing' && (
         <div className="space-y-5">
           <div className="rounded-lg border border-line bg-panel2/40 p-4">
-            <h3 className="text-xs font-semibold text-slate-200">Who has access</h3>
+            <h3 className="text-xs font-semibold text-slate-800">Who has access</h3>
             <div className="mt-3 space-y-2">
               {(details?.permissions || []).length === 0 && <p className="text-xs text-muted">No direct shares yet.</p>}
               {details?.permissions.map((permission) => (
                 <div key={permission.userId} className="flex flex-wrap items-center gap-2 rounded-lg bg-base/50 px-3 py-2">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs text-slate-200">{permission.name || 'Team member'}</span>
+                    <span className="block truncate text-xs text-slate-800">{permission.name || 'Team member'}</span>
                     <span className="block truncate text-[11px] text-muted">{permission.email}</span>
                   </span>
                   <Badge color={permission.access === 'EDITOR' ? 'sky' : 'slate'}>{permission.access}</Badge>
@@ -147,7 +147,7 @@ export default function FileDetailsModal({ file, open, onClose, onChanged, initi
                       if (!(await confirm({ title: 'Revoke access?', message: `${permission.email} will lose access to this file.`, destructive: true, confirmLabel: 'Revoke' }))) return;
                       await run(() => fileService.revoke(f._id, permission.userId), 'Access revoked');
                     }}
-                    className="text-[11px] text-red-400 hover:underline"
+                    className="text-[11px] text-red-700 hover:underline"
                   >
                     Revoke
                   </button>
@@ -157,7 +157,7 @@ export default function FileDetailsModal({ file, open, onClose, onChanged, initi
           </div>
           {isManager && (
             <div className="rounded-lg border border-line bg-panel2/40 p-4">
-              <h3 className="mb-3 text-xs font-semibold text-slate-200">Share with a teammate</h3>
+              <h3 className="mb-3 text-xs font-semibold text-slate-800">Share with a teammate</h3>
               <div className="grid gap-3 sm:grid-cols-[1fr_140px_auto]">
                 <Select value={selectedUser} onChange={(e) => setSelectedUser(e.target.value)}>
                   <option value="">Select a member…</option>
@@ -179,7 +179,7 @@ export default function FileDetailsModal({ file, open, onClose, onChanged, initi
       {tab === 'links' && (
         <div className="space-y-5">
           <div className="rounded-lg border border-line bg-panel2/40 p-4">
-            <h3 className="mb-3 text-xs font-semibold text-slate-200">Create an expiring link</h3>
+            <h3 className="mb-3 text-xs font-semibold text-slate-800">Create an expiring link</h3>
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label="Expires in (hours)"><Input type="number" min="1" max="2160" value={hours} onChange={(e) => setHours(Number(e.target.value))} /></Field>
               <Field label="Max downloads"><Input type="number" min="1" placeholder="Unlimited" value={maxDownloads} onChange={(e) => setMaxDownloads(e.target.value)} /></Field>
@@ -196,7 +196,7 @@ export default function FileDetailsModal({ file, open, onClose, onChanged, initi
                 setLinkPassword('');
               }, 'Share link created')}><Link2 className="h-4 w-4" /> Create link</Button>
             </div>
-            {!isManager && <p className="mt-2 text-[11px] text-amber-300">Employees cannot create share links.</p>}
+            {!isManager && <p className="mt-2 text-[11px] text-amber-700">Employees cannot create share links.</p>}
           </div>
 
           <div className="space-y-2">
@@ -204,7 +204,7 @@ export default function FileDetailsModal({ file, open, onClose, onChanged, initi
             {details?.links.map((link) => (
               <div key={link._id} className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-base/40 px-3 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-slate-200">Expires {formatDate(link.expiresAt)} · {link.downloadCount}/{link.maxDownloads || '∞'} downloads</p>
+                  <p className="text-xs text-slate-800">Expires {formatDate(link.expiresAt)} · {link.downloadCount}/{link.maxDownloads || '∞'} downloads</p>
                   <p className="text-[11px] text-muted">{link.hasPassword ? 'Password protected' : 'No password'}</p>
                 </div>
                 <Button size="sm" variant="ghost" onClick={() => platformService.revokeLink(link._id).then(() => { toast.success('Link revoked'); load(); onChanged?.(); }).catch((e) => toast.error('Failed', errorMessage(e)))}>

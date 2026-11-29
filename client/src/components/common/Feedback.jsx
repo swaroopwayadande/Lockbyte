@@ -14,7 +14,7 @@ export function EmptyState({ icon: Icon = Inbox, title = 'Nothing here yet', mes
       <div className="mb-4 rounded-2xl border border-line bg-panel2 p-4 text-muted">
         <Icon className="h-6 w-6" />
       </div>
-      <h3 className="text-sm font-semibold text-slate-200">{title}</h3>
+      <h3 className="text-sm font-semibold text-slate-800">{title}</h3>
       {message && <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted">{message}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -24,8 +24,8 @@ export function EmptyState({ icon: Icon = Inbox, title = 'Nothing here yet', mes
 export function ErrorState({ message = 'Something went wrong', onRetry }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-      <AlertCircle className="h-6 w-6 text-red-400" />
-      <p className="mt-3 text-sm text-slate-200">{message}</p>
+      <AlertCircle className="h-6 w-6 text-red-700" />
+      <p className="mt-3 text-sm text-slate-800">{message}</p>
       {onRetry && <button onClick={onRetry} className="mt-4 text-xs font-medium text-accent hover:underline">Try again</button>}
     </div>
   );

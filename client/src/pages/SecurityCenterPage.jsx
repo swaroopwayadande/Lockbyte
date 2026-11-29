@@ -79,7 +79,7 @@ export default function SecurityCenterPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">Security Center</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Security Center</h1>
           <p className="mt-1 text-sm text-muted">Rule-based detection alerts generated from real authentication, file and account activity.</p>
         </div>
         <div className="flex gap-2">
@@ -88,7 +88,7 @@ export default function SecurityCenterPage() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-sky-500/20 bg-sky-500/5 px-4 py-3 text-xs text-sky-200">
+      <div className="rounded-lg border border-sky-500/20 bg-sky-500/5 px-4 py-3 text-xs text-sky-800">
         These alerts use configurable deterministic thresholds — they are heuristics, not behavioural or machine-learning detection.
       </div>
 
@@ -97,7 +97,7 @@ export default function SecurityCenterPage() {
       {showRules && (
         <div className="card overflow-hidden">
           <div className="border-b border-line px-5 py-4">
-            <h2 className="text-sm font-semibold text-slate-100">Configured detection rules</h2>
+            <h2 className="text-sm font-semibold text-slate-900">Configured detection rules</h2>
             <p className="mt-0.5 text-xs text-muted">Thresholds are read from the database on every evaluation.</p>
           </div>
           {rules.loading ? <TableSkeleton columns={5} /> : (
@@ -106,11 +106,11 @@ export default function SecurityCenterPage() {
               <tbody>
                 {rules.data?.rules.map((rule) => (
                   <tr key={rule._id} className="tr-hover">
-                    <td className="td font-mono text-xs text-slate-200">{rule.type.replaceAll('_', ' ')}</td>
+                    <td className="td font-mono text-xs text-slate-800">{rule.type.replaceAll('_', ' ')}</td>
                     <td className="td"><SeverityBadge severity={rule.severity} /></td>
-                    <td className="td text-xs text-slate-300">{rule.threshold} event{rule.threshold === 1 ? '' : 's'}</td>
+                    <td className="td text-xs text-slate-700">{rule.threshold} event{rule.threshold === 1 ? '' : 's'}</td>
                     <td className="td text-xs text-muted">{Math.round(rule.windowMs / 60000)} min</td>
-                    <td className="td"><button onClick={() => toggleRule(rule)} className={`badge border ${rule.enabled ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300' : 'border-line text-muted'}`}>{rule.enabled ? 'Enabled' : 'Disabled'}</button></td>
+                    <td className="td"><button onClick={() => toggleRule(rule)} className={`badge border ${rule.enabled ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700' : 'border-line text-muted'}`}>{rule.enabled ? 'Enabled' : 'Disabled'}</button></td>
                   </tr>
                 ))}
               </tbody>
@@ -120,8 +120,8 @@ export default function SecurityCenterPage() {
       )}
 
       <div className="grid gap-4 xl:grid-cols-3">
-        <div className="card p-5 xl:col-span-2"><h2 className="mb-4 text-sm font-semibold text-slate-100">Events over time</h2>{stats.loading ? <div className="skeleton h-56" /> : <EventsAreaChart data={stats.data?.timeline || []} />}</div>
-        <div className="card p-5"><h2 className="mb-4 text-sm font-semibold text-slate-100">Severity distribution</h2>{stats.loading ? <div className="skeleton h-56" /> : <SeverityChart severity={stats.data?.severity || {}} />}</div>
+        <div className="card p-5 xl:col-span-2"><h2 className="mb-4 text-sm font-semibold text-slate-900">Events over time</h2>{stats.loading ? <div className="skeleton h-56" /> : <EventsAreaChart data={stats.data?.timeline || []} />}</div>
+        <div className="card p-5"><h2 className="mb-4 text-sm font-semibold text-slate-900">Severity distribution</h2>{stats.loading ? <div className="skeleton h-56" /> : <SeverityChart severity={stats.data?.severity || {}} />}</div>
       </div>
 
       <div className="card overflow-hidden">
@@ -140,9 +140,9 @@ export default function SecurityCenterPage() {
             <tbody>
               {events.data.events.map((event) => (
                 <tr key={event._id} className="tr-hover">
-                  <td className="td"><p className="max-w-[280px] truncate text-sm text-slate-200">{event.title}</p><p className="max-w-[280px] truncate text-[11px] text-muted">{event.description}</p></td>
+                  <td className="td"><p className="max-w-[280px] truncate text-sm text-slate-800">{event.title}</p><p className="max-w-[280px] truncate text-[11px] text-muted">{event.description}</p></td>
                   <td className="td"><SeverityBadge severity={event.severity} /></td>
-                  <td className="td text-xs text-slate-300">{event.userEmail || event.ip || '—'}</td>
+                  <td className="td text-xs text-slate-700">{event.userEmail || event.ip || '—'}</td>
                   <td className="td"><Badge color={event.status === 'RESOLVED' ? 'green' : event.status === 'OPEN' ? 'amber' : 'sky'}>{event.status}</Badge></td>
                   <td className="td whitespace-nowrap text-xs text-muted">{formatDate(event.occurredAt)}</td>
                   <td className="td"><button onClick={() => openEvent(event)} className="btn-ghost text-xs">Review</button></td>
@@ -161,7 +161,7 @@ export default function SecurityCenterPage() {
             <Badge>{selected?.type?.replaceAll('_', ' ')}</Badge>
             <Badge color="slate">IP: {selected?.ip || '—'}</Badge>
           </div>
-          <p className="text-sm leading-relaxed text-slate-300">{selected?.description}</p>
+          <p className="text-sm leading-relaxed text-slate-700">{selected?.description}</p>
           {selected?.metadata && <pre className="overflow-x-auto rounded-lg border border-line bg-base/60 p-3 text-[11px] text-muted">{JSON.stringify(selected.metadata, null, 2)}</pre>}
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Incident status"><Select value={newStatus} onChange={(e) => setNewStatus(e.target.value)}><option value="OPEN">Open</option><option value="INVESTIGATING">Investigating</option><option value="RESOLVED">Resolved</option></Select></Field>

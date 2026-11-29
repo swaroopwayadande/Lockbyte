@@ -57,7 +57,7 @@ export default function AdminFilesPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-slate-100">File Monitor</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-slate-900">File Monitor</h1>
         <p className="mt-1 text-sm text-muted">Review files, sharing permissions and malware scan results across the organization.</p>
       </div>
       <div className="flex justify-end">
@@ -65,7 +65,7 @@ export default function AdminFilesPage() {
       </div>
       <div className="flex gap-1 border-b border-line">
         {TABS.map(({ id, label, icon: Icon }) => (
-          <button key={id} onClick={() => { setTab(id); setPage(1); }} className={`-mb-px flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-medium transition ${tab === id ? 'border-accent text-sky-300' : 'border-transparent text-muted hover:text-slate-200'}`}>
+          <button key={id} onClick={() => { setTab(id); setPage(1); }} className={`-mb-px flex items-center gap-2 border-b-2 px-4 py-3 text-xs font-medium transition ${tab === id ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-slate-800'}`}>
             <Icon className="h-4 w-4" /> {label}
           </button>
         ))}
@@ -79,9 +79,9 @@ export default function AdminFilesPage() {
                 <thead><tr><th className="th">File</th><th className="th">Owner</th><th className="th">Size</th><th className="th">Status</th><th className="th">Uploaded</th></tr></thead>
                 <tbody>{files.data.files.map((file) => (
                   <tr key={file._id} className="tr-hover">
-                    <td className="td"><p className="max-w-[260px] truncate text-sm text-slate-200" title={file.originalName}>{file.originalName}</p><p className="text-[11px] uppercase text-muted">{file.extension}</p></td>
-                    <td className="td"><span className="block max-w-[180px] truncate text-xs text-slate-300">{file.ownerId?.name || '—'}</span><span className="block max-w-[180px] truncate text-[11px] text-muted">{file.ownerId?.email}</span></td>
-                    <td className="td text-xs text-slate-300">{formatBytes(file.size)}</td>
+                    <td className="td"><p className="max-w-[260px] truncate text-sm text-slate-800" title={file.originalName}>{file.originalName}</p><p className="text-[11px] uppercase text-muted">{file.extension}</p></td>
+                    <td className="td"><span className="block max-w-[180px] truncate text-xs text-slate-700">{file.ownerId?.name || '—'}</span><span className="block max-w-[180px] truncate text-[11px] text-muted">{file.ownerId?.email}</span></td>
+                    <td className="td text-xs text-slate-700">{formatBytes(file.size)}</td>
                     <td className="td"><StatusBadge status={file.status} /></td>
                     <td className="td whitespace-nowrap text-xs text-muted">{formatDate(file.createdAt)}</td>
                   </tr>
@@ -94,10 +94,10 @@ export default function AdminFilesPage() {
                 <thead><tr><th className="th">File</th><th className="th">Status</th><th className="th">Expires</th><th className="th">Downloads</th><th className="th w-24" /></tr></thead>
                 <tbody>{links.data.links.map((link) => (
                   <tr key={link.id} className="tr-hover">
-                    <td className="td max-w-[260px] truncate text-sm text-slate-200">{link.fileName}</td>
+                    <td className="td max-w-[260px] truncate text-sm text-slate-800">{link.fileName}</td>
                     <td className="td"><StatusBadge status={link.revokedAt ? 'REVOKED' : link.isActive ? 'ACTIVE' : 'EXPIRED'} /></td>
                     <td className="td whitespace-nowrap text-xs text-muted">{formatDate(link.expiresAt)}</td>
-                    <td className="td text-xs text-slate-300">{link.downloadCount}{link.maxDownloads ? ` / ${link.maxDownloads}` : ''}</td>
+                    <td className="td text-xs text-slate-700">{link.downloadCount}{link.maxDownloads ? ` / ${link.maxDownloads}` : ''}</td>
                     <td className="td"><Button size="sm" variant="danger" disabled={Boolean(link.revokedAt)} onClick={() => revoke(link)}><Ban className="h-3.5 w-3.5" /> Revoke</Button></td>
                   </tr>
                 ))}</tbody>
@@ -109,10 +109,10 @@ export default function AdminFilesPage() {
                 <thead><tr><th className="th">File</th><th className="th">Result</th><th className="th">Signature</th><th className="th">Duration</th><th className="th">Scanned</th></tr></thead>
                 <tbody>{scans.data.scans.map((scan) => (
                   <tr key={scan._id} className="tr-hover">
-                    <td className="td max-w-[220px] truncate text-sm text-slate-200">{scan.fileId?.originalName || 'deleted file'}</td>
+                    <td className="td max-w-[220px] truncate text-sm text-slate-800">{scan.fileId?.originalName || 'deleted file'}</td>
                     <td className="td"><Badge color={['CLEAN', 'SKIPPED_DEV'].includes(scan.status) ? 'green' : scan.status === 'INFECTED' ? 'red' : 'amber'}>{scan.status.replaceAll('_', ' ')}</Badge></td>
                     <td className="td font-mono text-[11px] text-muted">{scan.signatureName || '—'}</td>
-                    <td className="td text-xs text-slate-300">{scan.scanDurationMs != null ? `${scan.scanDurationMs}ms` : '—'}</td>
+                    <td className="td text-xs text-slate-700">{scan.scanDurationMs != null ? `${scan.scanDurationMs}ms` : '—'}</td>
                     <td className="td whitespace-nowrap text-xs text-muted">{formatDate(scan.scannedAt || scan.createdAt)}</td>
                   </tr>
                 ))}</tbody>

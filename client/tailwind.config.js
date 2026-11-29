@@ -1,30 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
-        base: '#090d14',
-        sidebar: '#0c121c',
-        panel: '#101925',
-        panel2: '#131e2c',
-        line: '#1e2b3c',
-        muted: '#8293a8',
+        base: 'rgb(var(--lb-base) / <alpha-value>)',
+        sidebar: 'rgb(var(--lb-sidebar) / <alpha-value>)',
+        panel: 'rgb(var(--lb-panel) / <alpha-value>)',
+        panel2: 'rgb(var(--lb-panel2) / <alpha-value>)',
+        line: 'rgb(var(--lb-line) / <alpha-value>)',
+        muted: 'rgb(var(--lb-muted) / <alpha-value>)',
         accent: {
-          DEFAULT: '#38bdf8',
-          soft: '#0c4a6e',
+          DEFAULT: 'rgb(var(--lb-accent) / <alpha-value>)',
+          soft: 'rgb(var(--lb-accent-soft) / <alpha-value>)',
         },
-        danger: '#f87171',
-        warn: '#fbbf24',
-        ok: '#34d399',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(0,0,0,.35), 0 8px 24px -16px rgba(0,0,0,.6)',
+        card: '0 1px 2px rgba(18, 32, 26, .04), 0 12px 30px -22px rgba(18, 32, 26, .22)',
+        soft: '0 2px 8px rgba(18, 32, 26, .06)',
       },
       keyframes: {
         'fade-in': { from: { opacity: '0', transform: 'translateY(4px)' }, to: { opacity: '1', transform: 'none' } },

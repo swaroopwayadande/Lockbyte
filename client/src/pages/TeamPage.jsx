@@ -67,7 +67,7 @@ export default function TeamPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-100">Team Members</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Team Members</h1>
           <p className="mt-1 text-sm text-muted">Manage accounts, roles and access within your organization.</p>
         </div>
         {(current?.role === 'ADMIN' || current?.role === 'MANAGER') && (
@@ -89,7 +89,7 @@ export default function TeamPage() {
             <tbody>
               {members.data.users.map((member) => (
                 <tr key={member._id} className="tr-hover">
-                  <td className="td"><div className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-700 text-[11px] font-semibold">{initials(member.name)}</span><span className="min-w-0"><span className="block truncate text-sm text-slate-200">{member.name}{member._id === current?._id && <span className="ml-2 text-[10px] text-accent">you</span>}</span><span className="block truncate text-[11px] text-muted">{member.email}</span></span></div></td>
+                  <td className="td"><div className="flex items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[11px] font-semibold">{initials(member.name)}</span><span className="min-w-0"><span className="block truncate text-sm text-slate-800">{member.name}{member._id === current?._id && <span className="ml-2 text-[10px] text-accent">you</span>}</span><span className="block truncate text-[11px] text-muted">{member.email}</span></span></div></td>
                   <td className="td">
                     {current?.role === 'ADMIN' && member._id !== current._id ? (
                       <Select value={member.role} onChange={(e) => updateMember(member, { role: e.target.value }, 'Role updated')} className="w-32 py-1.5 text-xs">
@@ -101,10 +101,10 @@ export default function TeamPage() {
                   <td className="td">{member.mfaEnabled ? <Badge color="green"><ShieldCheck className="h-3 w-3" /> Enabled</Badge> : <Badge color="slate">Off</Badge>}</td>
                   <td className="td whitespace-nowrap text-xs text-muted">{formatDate(member.lastLoginAt)}</td>
                   <td className="td"><div className="flex justify-end gap-1">
-                    <button onClick={() => setActivity(member)} className="rounded-md p-1.5 text-muted hover:bg-white/5 hover:text-sky-300" title="View activity"><ScrollText className="h-4 w-4" /></button>
+                    <button onClick={() => setActivity(member)} className="rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-accent" title="View activity"><ScrollText className="h-4 w-4" /></button>
                     {current?.role === 'ADMIN' && member._id !== current._id && (
-                      <button onClick={() => toggleStatus(member)} className="rounded-md p-1.5 text-muted hover:bg-white/5" title={member.status === 'active' ? 'Suspend' : 'Reactivate'}>
-                        {member.status === 'active' ? <Ban className="h-4 w-4 hover:text-red-300" /> : <CheckCircle2 className="h-4 w-4 hover:text-emerald-300" />}
+                      <button onClick={() => toggleStatus(member)} className="rounded-md p-1.5 text-muted hover:bg-slate-100" title={member.status === 'active' ? 'Suspend' : 'Reactivate'}>
+                        {member.status === 'active' ? <Ban className="h-4 w-4 hover:text-red-700" /> : <CheckCircle2 className="h-4 w-4 hover:text-emerald-700" />}
                       </button>
                     )}
                   </div></td>
@@ -144,7 +144,7 @@ function ActivityModal({ member, onClose }) {
           {(data?.logs || []).length === 0 && <EmptyState icon={ScrollText} title="No activity recorded" />}
           {data?.logs.map((log) => (
             <div key={log._id} className="flex flex-wrap gap-2 rounded-lg border border-line bg-panel2/30 px-3 py-2 text-xs">
-              <span className="font-medium text-slate-200">{log.action.replaceAll('_', ' ')}</span>
+              <span className="font-medium text-slate-800">{log.action.replaceAll('_', ' ')}</span>
               <Badge color={log.result === 'success' ? 'green' : 'red'}>{log.result}</Badge>
               <span className="ml-auto text-muted">{formatDate(log.happenedAt)}</span>
             </div>

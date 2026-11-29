@@ -33,7 +33,7 @@ export default function Logo({ size = 32, className = '', withWordmark = false, 
       </svg>
       {withWordmark && (
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold tracking-tight text-slate-100">Lockbyte</p>
+          <p className="truncate text-sm font-semibold tracking-tight text-slate-900">Lockbyte</p>
           {subtitle && <p className="truncate text-[11px] text-muted">{subtitle}</p>}
         </div>
       )}
