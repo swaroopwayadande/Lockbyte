@@ -1,0 +1,48 @@
+# Detection rules for process execution events.
+# These are indicators for investigation, not proof of malicious behaviour.
+rules:
+  - id: SHELL_FROM_LOCKBYTE_WORKER
+    description: A shell was launched by a monitored worker process.
+    severity: HIGH
+    match:
+      exe_names: [sh, bash, dash, zsh]
+      parent_names: [node, python3, python, clamscan, clamd]
+
+  - id: INTERPRETER_FROM_UPLOAD_PATH
+    description: An interpreter was executed from a Lockbyte upload or temp directory.
+    severity: CRITICAL
+    match:
+      exe_names: [python3, python, node, perl, ruby, php, sh, bash]
+      from_monitored_path: true
+
+  - id: EXECUTABLE_FROM_TEMP_PATH
+    description: An executable file was launched from a writable Lockbyte temp directory.
+    severity: CRITICAL
+    match:
+      from_monitored_path: true
+      executable_file: true
+
+  - id: NETWORK_UTILITY_BY_WORKER
+    description: A network utility was launched by a Lockbyte worker.
+    severity: HIGH
+    match:
+      exe_names: [curl, wget, nc, ncat, socat, ssh, scp]
+      parent_names: [node, python3, python]
+
+  - id: PRIVILEGE_UTILITY
+    description: A privilege escalation or permission utility was executed in scope.
+    severity: HIGH
+    match:
+      exe_names: [sudo, su, pkexec, chown, chmod, setcap]
+
+  - id: UNEXPECTED_NODE_CHILD
+    description: A Node.js worker spawned an unusual child process.
+    severity: MEDIUM
+    match:
+      parent_names: [node]
+      exclude_exe_names: [node, sh, git, npm, clamdscan, clamscan]
+
+  - id: SCOPED_EXECUTION
+    description: A process was executed within the configured Lockbyte scope.
+    severity: INFO
+    match: {}

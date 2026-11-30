@@ -7,6 +7,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [organization, setOrganization] = useState(null);
+  const [workspaces, setWorkspaces] = useState([]);
   const [security, setSecurity] = useState(null);
   const [initializing, setInitializing] = useState(true);
 
@@ -14,6 +15,7 @@ export function AuthProvider({ children }) {
     if (!data) return;
     setUser(data.user || null);
     if (data.organization) setOrganization(data.organization);
+    if (Array.isArray(data.workspaces)) setWorkspaces(data.workspaces);
     if (data.security) setSecurity(data.security);
   }, []);
 
@@ -28,6 +30,7 @@ export function AuthProvider({ children }) {
         if (active) {
           setUser(null);
           setOrganization(null);
+          setWorkspaces([]);
         }
       } finally {
         if (active) setInitializing(false);
@@ -37,6 +40,7 @@ export function AuthProvider({ children }) {
     const onExpired = () => {
       setUser(null);
       setOrganization(null);
+      setWorkspaces([]);
     };
     window.addEventListener('lockbyte:session-expired', onExpired);
     return () => {
@@ -66,13 +70,21 @@ export function AuthProvider({ children }) {
     } finally {
       setUser(null);
       setOrganization(null);
+      setWorkspaces([]);
       setSecurity(null);
     }
   }, []);
 
+  const switchWorkspace = useCallback(async (organizationId) => {
+    const data = await authService.switchWorkspace(organizationId);
+    applySession(data);
+    return data;
+  }, [applySession]);
+
   const value = useMemo(() => ({
     user,
     organization,
+    workspaces,
     security,
     initializing,
     isAuthenticated: Boolean(user),
@@ -81,9 +93,10 @@ export function AuthProvider({ children }) {
     login,
     register,
     logout,
+    switchWorkspace,
     refreshMe: async () => applySession(await authService.me()),
     setUser,
-  }), [user, organization, security, initializing, login, register, logout, applySession]);
+  }), [user, organization, workspaces, security, initializing, login, register, logout, switchWorkspace, applySession]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

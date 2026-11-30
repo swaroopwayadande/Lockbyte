@@ -5,6 +5,8 @@ export const authService = {
   login: (payload) => api.post('/auth/login', payload).then((r) => r.data.data),
   logout: () => api.post('/auth/logout').then((r) => r.data.data),
   me: () => api.get('/auth/me').then((r) => r.data.data),
+  switchWorkspace: (organizationId) => api.post('/auth/workspace', { organizationId }).then((r) => r.data.data),
+  acceptInvitation: (token, payload) => api.post(`/auth/invitations/${token}/accept`, payload).then((r) => r.data.data),
   changePassword: (payload) => api.post('/auth/change-password', payload).then((r) => r.data.data),
   setupMfa: () => api.post('/auth/mfa/setup').then((r) => r.data.data),
   verifyMfa: (code) => api.post('/auth/mfa/verify-setup', { code }).then((r) => r.data.data),

@@ -12,7 +12,9 @@
     "start": "npm --prefix server run start",
     "test": "npm --prefix server test && npm --prefix client test",
     "test:server": "npm --prefix server test",
-    "test:client": "npm --prefix client test"
+    "test:client": "npm --prefix client test",
+    "test:monitor": "python3 -m unittest discover -s security/process_monitor/tests -v",
+    "test:backup": "node --test scripts/backup/tests/*.test.js"
   },
   "engines": {
     "node": ">=20"

@@ -2,7 +2,7 @@
 
 const request = require('supertest');
 const app = require('../app');
-const { User, Organization, DetectionRule } = require('../models');
+const { User, Organization, DetectionRule, OrganizationMembership } = require('../models');
 const detection = require('../services/detection');
 const bcrypt = require('bcryptjs');
 
@@ -35,6 +35,11 @@ async function createMember(orgId, email, role = 'EMPLOYEE', createdBy) {
     organizationId: orgId,
     role,
     createdBy,
+  });
+  await OrganizationMembership.create({
+    organizationId: orgId,
+    userId: user._id,
+    role: role === 'ADMIN' ? 'ADMIN' : role === 'MANAGER' ? 'ADMIN' : role === 'VIEWER' ? 'VIEWER' : 'MEMBER',
   });
   return user;
 }

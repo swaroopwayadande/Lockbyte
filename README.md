@@ -2,7 +2,7 @@
 
 **Share Freely. Protect Relentlessly.**
 
-Lockbyte is a secure file-sharing and threat-detection platform designed to help organizations protect sensitive documents through encrypted storage, access management, secure sharing, malware scanning and security monitoring.
+Lockbyte is a self-hostable personal cloud drive with optional organization workspaces. Files are encrypted, validated and malware-scanned; a separate host monitor watches for suspicious process execution, and encrypted backups make recovery possible.
 
 - **Full name:** Lockbyte – Secure File Sharing & Threat Detection Platform
 - **Category:** Cybersecurity SaaS / Secure File Management
@@ -10,22 +10,26 @@ Lockbyte is a secure file-sharing and threat-detection platform designed to help
 
 Every displayed metric comes from MongoDB aggregation and every security alert is produced by a server-side detection rule.
 
-> **Status:** Core platform implemented and verified. 29 backend tests and 13 frontend tests pass, plus a live end-to-end test against a real ClamAV daemon. Production dependency audits report 0 vulnerabilities. See [docs/20-known-limitations.md](docs/20-known-limitations.md) for the remaining operational requirements.
+> **Status:** 38 backend tests, 13 frontend tests, 12 process-monitor tests and 5 backup tests pass. Live ClamAV health and EICAR detection were verified. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) for what remains. Canonical docs: [docs/README.md](docs/README.md).
 
 ## Features
 
-- Organization registration, three roles (`ADMIN`, `MANAGER`, `EMPLOYEE`) and server-side RBAC
+- Personal accounts and optional organization workspaces with a switcher, memberships and single-use email-bound invitations
+- Server-side RBAC with `OWNER/ADMIN/MEMBER/VIEWER` membership roles and tenant isolation
 - Short-lived JWT access tokens, rotating hashed refresh tokens, HttpOnly/Secure/SameSite cookies, CSRF double-submit tokens
 - TOTP MFA with QR setup, single-use recovery codes and reauthentication to disable
 - Multi-file drag-and-drop upload with progress, folder support and filename/MIME/magic-byte validation
 - Per-file AES-256-GCM encryption with unique DEK, 1 MiB authenticated chunks, wrapped keys and key versioning
-- ClamAV INSTREAM scanning with quarantine and fail-closed production behaviour
+- Expanded categorized allowlist (85 extensions), magic-byte/MIME validation and archive-bomb protections
+- Disk-backed uploads, streaming AES-256-GCM, ClamAV queue/health/rescan with fail-closed quarantine states
+- Python process-execution monitor (auditd/psutil) with local IPC and Security Center alerts
+- Encrypted, verified backups with retention and safe restore drills
 - Direct sharing (viewer/editor), revocation and token-gated expiring links with optional password and download limits
 - Append-only audit log with filters and CSV export
 - Rule-based detection engine generating real security events with configurable thresholds
 - Socket.IO notifications scoped to authenticated user and organization rooms
 - Admin dashboard with real aggregations: users, files, storage, links, alerts, malware results
-- Recharts analytics; responsive dark SaaS UI with loading, empty, error and confirmation states
+- Recharts analytics; responsive light UI with loading, empty, error and confirmation states
 
 ## Architecture
 

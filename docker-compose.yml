@@ -1,9 +1,10 @@
+# Lockbyte homelab stack.
+# Internal services are on a private network and are NOT published to the host.
+# Access the client through the reverse proxy / VPN on port 8080.
 services:
   mongodb:
     image: mongo:7.0
     restart: unless-stopped
-    ports:
-      - "27017:27017"
     volumes:
       - mongo-data:/data/db
     environment:
@@ -13,12 +14,15 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: 1g
 
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    ports:
-      - "6379:6379"
     volumes:
       - redis-data:/data
     command: ["redis-server", "--appendonly", "yes"]
@@ -27,21 +31,109 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: 256m
 
   clamav:
     image: clamav/clamav:stable
     restart: unless-stopped
-    ports:
-      - "3310:3310"
     volumes:
       - clamav-db:/var/lib/clamav
+      - ./deploy/clamav/clamd.conf:/etc/clamav/clamd.conf:ro
     healthcheck:
       test: ["CMD", "clamdcheck.sh"]
       interval: 60s
       timeout: 10s
       retries: 5
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      STORAGE_ROOT: /data/storage
+      CLAMAV_HOST: clamav
+      MONGODB_URI: mongodb://mongodb:27017/lockbyte
+      REDIS_URL: redis://redis:6379
+      PROCESS_MONITOR_SOCKET: /run/lockbyte/monitor.sock
+      BACKUP_DESTINATION: /data/backups
+    volumes:
+      - lockbyte-storage:/data/storage
+      - lockbyte-backups:/data/backups
+      - monitor-ipc:/run/lockbyte
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      clamav:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on: [server]
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  process-monitor:
+    build:
+      context: .
+      dockerfile: security/process_monitor/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - monitor-ipc:/run/lockbyte
+      - ./security/process_monitor/config.yaml:/app/config.yaml:ro
+      - ./security/process_monitor/rules:/app/rules:ro
+      - lockbyte-storage:/host/server/storage:ro
+    environment:
+      PROCESS_MONITOR_SOCKET: /run/lockbyte/monitor.sock
+      LOCKBYTE_ROOT: /host
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+    # auditd access requires host privileges; leave disabled by default and use
+    # the documented psutil fallback or a dedicated host service instead.
+
+networks:
+  backend:
+    driver: bridge
+    internal: false
 
 volumes:
   mongo-data:
   redis-data:
   clamav-db:
+  lockbyte-storage:
+  lockbyte-backups:
+  monitor-ipc:

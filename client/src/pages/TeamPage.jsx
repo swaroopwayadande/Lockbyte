@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { UsersRound, UserPlus, Search, ShieldCheck, Ban, CheckCircle2, ScrollText } from 'lucide-react';
+import { UsersRound, UserPlus, Search, ShieldCheck, Ban, CheckCircle2, ScrollText, Mail } from 'lucide-react';
 import { RoleBadge, Badge } from '../components/common/Badge';
 import { EmptyState, TableSkeleton, ErrorState } from '../components/common/Feedback';
 import Pagination from '../components/common/Pagination';
@@ -20,11 +20,15 @@ export default function TeamPage() {
   const [search, setSearch] = useState('');
   const [role, setRole] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [inviteToken, setInviteToken] = useState('');
+  const [inviteForm, setInviteForm] = useState({ email: '', role: 'MEMBER' });
   const [activity, setActivity] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', password: '', role: 'EMPLOYEE' });
   const [busy, setBusy] = useState(false);
 
   const members = useResource(() => platformService.users({ page, limit: 20, ...(search ? { search } : {}), ...(role ? { role } : {}) }), [page, search, role]);
+  const invitations = useResource(() => (current?.role === 'ADMIN' ? platformService.invitations() : Promise.resolve({ invitations: [] })), [current?.role]);
 
   async function createMember() {
     setBusy(true);
@@ -38,6 +42,30 @@ export default function TeamPage() {
       toast.error('Could not create user', errorMessage(error));
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function inviteMember() {
+    setBusy(true);
+    try {
+      const result = await platformService.inviteMember(inviteForm);
+      setInviteToken(result.token);
+      toast.success('Invitation created', 'Copy the token and send it to the invitee.');
+      invitations.reload();
+    } catch (error) {
+      toast.error('Could not create invitation', errorMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revokeInvitation(invitation) {
+    try {
+      await platformService.revokeInvitation(invitation.id);
+      toast.success('Invitation revoked');
+      invitations.reload();
+    } catch (error) {
+      toast.error('Could not revoke invitation', errorMessage(error));
     }
   }
 
@@ -71,7 +99,10 @@ export default function TeamPage() {
           <p className="mt-1 text-sm text-muted">Manage accounts, roles and access within your organization.</p>
         </div>
         {(current?.role === 'ADMIN' || current?.role === 'MANAGER') && (
-          <Button variant="primary" onClick={() => setCreateOpen(true)}><UserPlus className="h-4 w-4" /> Add member</Button>
+          <div className="flex gap-2">
+            {current?.role === 'ADMIN' && <Button onClick={() => { setInviteToken(''); setInviteOpen(true); }}><Mail className="h-4 w-4" /> Invite member</Button>}
+            <Button variant="primary" onClick={() => setCreateOpen(true)}><UserPlus className="h-4 w-4" /> Add member</Button>
+          </div>
         )}
       </div>
 
@@ -115,6 +146,51 @@ export default function TeamPage() {
         ) : <EmptyState icon={UsersRound} title="No members found" message="Adjust your filters or invite a teammate." />)}
         <Pagination page={page} pages={members.data?.pages || 1} total={members.data?.total || 0} onChange={setPage} />
       </div>
+
+      {current?.role === 'ADMIN' && (
+        <div className="card overflow-hidden">
+          <div className="border-b border-line px-5 py-4">
+            <h2 className="text-sm font-semibold text-slate-900">Pending invitations</h2>
+            <p className="mt-0.5 text-xs text-muted">Tokens are shown once, stored only as a hash, expire automatically and can be revoked.</p>
+          </div>
+          {(invitations.data?.invitations || []).length === 0 ? (
+            <p className="px-5 py-6 text-xs text-muted">No invitations yet.</p>
+          ) : (
+            <div className="table-wrap"><table className="table">
+              <thead><tr><th className="th">Email</th><th className="th">Role</th><th className="th">Status</th><th className="th">Expires</th><th className="th w-24" /></tr></thead>
+              <tbody>
+                {invitations.data.invitations.map((invitation) => (
+                  <tr key={invitation.id} className="tr-hover">
+                    <td className="td text-xs text-slate-800">{invitation.email}</td>
+                    <td className="td"><Badge color="slate">{invitation.role}</Badge></td>
+                    <td className="td"><Badge color={invitation.status === 'PENDING' ? 'amber' : invitation.status === 'ACCEPTED' ? 'green' : 'slate'}>{invitation.status}</Badge></td>
+                    <td className="td text-xs text-muted">{formatDate(invitation.expiresAt)}</td>
+                    <td className="td">{invitation.status === 'PENDING' && <button onClick={() => revokeInvitation(invitation)} className="text-xs text-red-700 hover:underline">Revoke</button>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table></div>
+          )}
+        </div>
+      )}
+
+      <Modal open={inviteOpen} onClose={() => setInviteOpen(false)} title="Invite a member" size="sm" footer={<><Button onClick={() => setInviteOpen(false)}>Close</Button>{!inviteToken && <Button variant="primary" loading={busy} onClick={inviteMember}>Create invitation</Button>}</>}>
+        {inviteToken ? (
+          <div className="space-y-3">
+            <p className="text-xs text-muted">Send this single-use token to the invitee. It will not be shown again.</p>
+            <code className="block break-all rounded-lg border border-line bg-panel2/40 p-3 text-xs text-slate-800">{inviteToken}</code>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <Field label="Email"><Input type="email" value={inviteForm.email} onChange={(e) => setInviteForm({ ...inviteForm, email: e.target.value })} placeholder="teammate@example.com" /></Field>
+            <Field label="Role" hint="Viewer is read-only. Member can upload and manage their files.">
+              <Select value={inviteForm.role} onChange={(e) => setInviteForm({ ...inviteForm, role: e.target.value })}>
+                <option value="MEMBER">Member</option><option value="VIEWER">Viewer</option><option value="ADMIN">Admin</option>
+              </Select>
+            </Field>
+          </div>
+        )}
+      </Modal>
 
       <Modal open={createOpen} onClose={() => setCreateOpen(false)} title="Add team member" size="sm" footer={<><Button onClick={() => setCreateOpen(false)}>Cancel</Button><Button variant="primary" loading={busy} onClick={createMember}>Create member</Button></>}>
         <div className="space-y-4">

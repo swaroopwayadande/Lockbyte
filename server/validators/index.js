@@ -14,7 +14,8 @@ const register = z.object({
   email,
   password,
   confirmPassword: z.string(),
-  organizationName: z.string().trim().min(2).max(100),
+  organizationName: z.string().trim().min(2).max(100).optional(),
+  mode: z.enum(['personal', 'organization']).optional(),
 }).refine((data) => data.password === data.confirmPassword, {
   message: 'Passwords do not match',
   path: ['confirmPassword'],
@@ -28,6 +29,19 @@ const login = z.object({
 }).strict();
 
 const refresh = z.object({}).strict();
+
+const workspaceSwitch = z.object({ organizationId: id }).strict();
+
+const invitationCreate = z.object({
+  email,
+  role: z.enum(['ADMIN', 'MEMBER', 'VIEWER']),
+  expiresInHours: z.number().int().min(1).max(24 * 30).optional(),
+}).strict();
+
+const invitationAccept = z.object({
+  name: name.optional(),
+  password: z.string().max(128).optional(),
+}).strict();
 
 const createUser = z.object({
   name,
@@ -105,6 +119,9 @@ module.exports = {
   register,
   login,
   refresh,
+  workspaceSwitch,
+  invitationCreate,
+  invitationAccept,
   createUser,
   updateUser,
   changePassword,

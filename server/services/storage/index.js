@@ -25,7 +25,10 @@ async function ensureDirectories() {
  */
 function resolvePath(kind, storageName) {
   if (!DIRS[kind]) throw ApiError.internal('Invalid storage area');
-  if (typeof storageName !== 'string' || !/^[a-f0-9]{32}\.enc$/.test(storageName)) {
+  const pattern = kind === 'temp'
+    ? /^[a-f0-9]{32}\.upload$/
+    : /^[a-f0-9]{32}\.enc$/;
+  if (typeof storageName !== 'string' || !pattern.test(storageName)) {
     throw ApiError.internal('Invalid storage name');
   }
   const resolved = path.resolve(DIRS[kind], storageName);
@@ -55,6 +58,16 @@ async function moveToFiles(quarantineName, finalName) {
   await fs.rename(resolvePath('quarantine', quarantineName), resolvePath('files', finalName));
 }
 
+/** Move encrypted bytes between the two permanent areas (e.g. on rescan). */
+async function moveFile(fromKind, fromName, toKind, toName) {
+  await ensureDirectories();
+  await fs.rename(resolvePath(fromKind, fromName), resolvePath(toKind, toName));
+}
+
+async function deleteTemp(tempName) {
+  await deleteFile('temp', tempName);
+}
+
 async function deleteFile(kind, storageName) {
   try {
     await fs.unlink(resolvePath(kind, storageName));
@@ -65,4 +78,4 @@ async function deleteFile(kind, storageName) {
   }
 }
 
-module.exports = { ensureDirectories, resolvePath, generateStorageName, writeFile, readFile, moveToFiles, deleteFile, DIRS };
+module.exports = { ensureDirectories, resolvePath, generateStorageName, writeFile, readFile, moveToFiles, moveFile, deleteFile, deleteTemp, DIRS };

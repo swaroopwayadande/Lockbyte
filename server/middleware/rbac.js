@@ -2,7 +2,7 @@
 
 const ApiError = require('../utils/ApiError');
 
-const ROLE_RANK = { EMPLOYEE: 1, MANAGER: 2, ADMIN: 3 };
+const ROLE_RANK = { VIEWER: 0, EMPLOYEE: 1, MANAGER: 2, ADMIN: 3 };
 
 function requireRole(...roles) {
   return (req, _res, next) => {

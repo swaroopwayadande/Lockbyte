@@ -3,7 +3,7 @@
 const asyncHandler = require('../utils/asyncHandler');
 const ApiError = require('../utils/ApiError');
 const { verifyAccess } = require('../services/auth/tokens');
-const { User, Organization } = require('../models');
+const { User, Organization, OrganizationMembership } = require('../models');
 const config = require('../config');
 
 function extractToken(req) {
@@ -22,6 +22,19 @@ const requireAuth = asyncHandler(async (req, _res, next) => {
   if (!user || user.status !== 'active') throw ApiError.unauthorized('Account is unavailable');
   const org = await Organization.findById(user.organizationId);
   if (!org || org.status !== 'active') throw ApiError.unauthorized('Organization is unavailable');
+  // Enforce membership on the backend, never trust a frontend role check.
+  const membership = await OrganizationMembership.findOne({
+    userId: user._id, organizationId: org._id, status: 'active',
+  });
+  if (!membership) {
+    const isOwner = org.ownerId.toString() === user._id.toString();
+    if (!isOwner && org.type !== 'personal') throw ApiError.forbidden('You are not a member of this workspace');
+    await OrganizationMembership.create({
+      organizationId: org._id,
+      userId: user._id,
+      role: isOwner ? 'OWNER' : 'MEMBER',
+    });
+  }
   req.user = user;
   req.userId = user._id;
   req.organizationId = user.organizationId;

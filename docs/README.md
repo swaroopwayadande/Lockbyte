@@ -1,22 +1,29 @@
 # Lockbyte documentation
 
-1. [Project overview](01-project-overview.md)
-2. [System architecture](02-system-architecture.md)
-3. [Frontend architecture](03-frontend-architecture.md)
-4. [Backend architecture](04-backend-architecture.md)
-5. [Database schema](05-database-schema.md)
-6. [Authentication flow](06-authentication-flow.md)
-7. [MFA implementation](07-mfa-implementation.md)
-8. [File upload workflow](08-file-upload-workflow.md)
-9. [File encryption workflow](09-file-encryption-workflow.md)
-10. [Malware scanning workflow](10-malware-scanning-workflow.md)
-11. [File sharing workflow](11-file-sharing-workflow.md)
-12. [RBAC implementation](12-rbac-implementation.md)
-13. [Threat detection logic](13-threat-detection-logic.md)
-14. [Audit logging](14-audit-logging.md)
-15. [API documentation](15-api-documentation.md)
-16. [Security controls](16-security-controls.md)
-17. [Installation instructions](17-installation.md)
-18. [Environment configuration](18-environment-configuration.md)
-19. [Testing instructions](19-testing.md)
-20. [Known limitations](20-known-limitations.md)
+Lockbyte — Secure File Sharing & Threat Detection Platform. Tagline: **Share Freely. Protect Relentlessly.**
+
+This folder is the canonical documentation set. The older numbered documents remain for historical detail; where they conflict, these documents describe the current implementation.
+
+## Current status at a glance
+
+| Area | Status |
+|---|---|
+| Personal + organization workspaces, invitations, roles | Implemented |
+| Expanded categorized file allowlist (85 extensions by default) | Implemented |
+| Categorized policy, magic-byte/MIME validation, archive metadata inspection | Implemented |
+| Disk-backed uploads, streaming AES-256-GCM encryption | Implemented |
+| ClamAV scanning with health, versions, queue, rescan, quarantine states | Implemented |
+| Python process-execution monitor with auditd/psutil and local IPC | Implemented (psutil fallback is best-effort) |
+| Encrypted backups, verification, retention, safe restore | Implemented (file + MongoDB via driver; test-restore verified) |
+| Security Center with real scanner/monitor/backup status | Implemented |
+| Docker Compose homelab stack | Implemented |
+| YARA engine, eBPF collector, object storage, remote backup targets | Planned / not supported yet |
+
+## Start here
+
+- New to homelabs: [HOMELAB_BEGINNER_GUIDE.md](HOMELAB_BEGINNER_GUIDE.md)
+- Deployment: [DEPLOYMENT.md](DEPLOYMENT.md) and [DOCKER_GUIDE.md](DOCKER_GUIDE.md)
+- Configuration: [ENVIRONMENT.md](ENVIRONMENT.md)
+- Security model: [SECURITY.md](SECURITY.md), [THREAT_MODEL.md](THREAT_MODEL.md)
+- Remaining gaps: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)
+- Test results: [TESTING.md](TESTING.md)

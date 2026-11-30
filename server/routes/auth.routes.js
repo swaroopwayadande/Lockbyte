@@ -14,6 +14,8 @@ router.post('/login', authLimiter, asyncHandler(controller.login));
 router.post('/refresh', refreshLimiter, asyncHandler(controller.refresh));
 router.post('/logout', requireAuth, asyncHandler(controller.logout));
 router.get('/me', requireAuth, asyncHandler(controller.me));
+router.post('/workspace', requireAuth, asyncHandler(controller.switchWorkspace));
+router.post('/invitations/:token/accept', authLimiter, asyncHandler(controller.acceptInvitation));
 router.post('/change-password', requireAuth, asyncHandler(controller.changePassword));
 
 router.post('/mfa/setup', requireAuth, mfaLimiter, asyncHandler(controller.setupMfa));

@@ -1,6 +1,7 @@
 'use strict';
 
-const { SecurityEvent, DetectionRule, AuditLog } = require('../models');
+const { SecurityEvent, DetectionRule, AuditLog, ProcessExecutionEvent } = require('../models');
+const monitor = require('../services/monitor');
 const { parse } = require('../utils/validate');
 const validators = require('../validators');
 const ApiError = require('../utils/ApiError');
@@ -72,6 +73,10 @@ const stats = asyncHandler(async (req, res) => {
   ]);
   const severity = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0, INFO: 0 };
   bySeverity.forEach((row) => { severity[row._id] = row.count; });
+  const [monitoring, processEventCount] = await Promise.all([
+    monitor.health(),
+    ProcessExecutionEvent.countDocuments({ organizationId: org, severity: { $in: ['HIGH', 'CRITICAL'] } }),
+  ]);
   res.json({
     success: true,
     data: {
@@ -83,6 +88,13 @@ const stats = asyncHandler(async (req, res) => {
       severity,
       recent,
       topUsers,
+      monitoring: {
+        available: monitoring.available,
+        healthy: monitoring.healthy,
+        collector: monitoring.collector || null,
+        error: monitoring.error || null,
+      },
+      processAlerts: processEventCount,
       timeline: timeline.map((t) => ({ date: t._id, count: t.count })),
     },
   });
@@ -112,4 +124,32 @@ const acknowledge = asyncHandler(async (req, res) => {
   res.json({ success: true, data: { event } });
 });
 
-module.exports = { list, getById, update, stats, rules, updateRule, acknowledge };
+const monitorHealth = asyncHandler(async (_req, res) => {
+  res.json({ success: true, data: await monitor.health() });
+});
+
+const monitorEvents = asyncHandler(async (req, res) => {
+  const limit = Math.min(Number(req.query.limit) || 50, 200);
+  res.json({ success: true, data: { events: await monitor.events(limit) } });
+});
+
+const monitorAlerts = asyncHandler(async (req, res) => {
+  const minSeverity = ['INFO', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(req.query.severity)
+    ? req.query.severity : undefined;
+  res.json({ success: true, data: { alerts: await monitor.alerts(minSeverity) } });
+});
+
+const processEvents = asyncHandler(async (req, res) => {
+  const { page, limit, skip } = pagination(req.query);
+  const filter = { organizationId: req.organizationId };
+  const [events, total] = await Promise.all([
+    ProcessExecutionEvent.find(filter).sort({ timestamp: -1 }).skip(skip).limit(limit),
+    ProcessExecutionEvent.countDocuments(filter),
+  ]);
+  res.json({ success: true, data: { events, total, page, limit, pages: Math.ceil(total / limit) } });
+});
+
+module.exports = {
+  list, getById, update, stats, rules, updateRule, acknowledge,
+  monitorHealth, monitorEvents, monitorAlerts, processEvents,
+};

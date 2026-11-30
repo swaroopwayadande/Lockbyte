@@ -14,4 +14,7 @@ module.exports = {
   Notification: require('./Notification'),
   DetectionRule: require('./DetectionRule'),
   MalwareScan: require('./MalwareScan'),
+  ProcessExecutionEvent: require('./ProcessExecutionEvent'),
+  OrganizationMembership: require('./OrganizationMembership'),
+  OrganizationInvitation: require('./OrganizationInvitation'),
 };

@@ -1,0 +1,21 @@
+[Unit]
+Description=Lockbyte process execution monitor
+After=network.target
+
+[Service]
+Type=simple
+User=lockbyte-monitor
+Group=adm
+WorkingDirectory=/srv/lockbyte/security/process_monitor
+Environment=LOCKBYTE_ROOT=/srv/lockbyte
+ExecStart=/usr/bin/python3 /srv/lockbyte/security/process_monitor/lockbyte_process_monitor.py start --foreground
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/tmp /var/log/lockbyte
+RuntimeDirectory=lockbyte
+
+[Install]
+WantedBy=multi-user.target

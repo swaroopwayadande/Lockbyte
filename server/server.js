@@ -7,6 +7,9 @@ const app = require('./app');
 const database = require('./config/database');
 const cache = require('./services/cache');
 const storage = require('./services/storage');
+const rescan = require('./services/malware/rescan');
+const monitor = require('./services/monitor');
+const backup = require('./services/backup');
 const sockets = require('./sockets');
 
 async function bootstrap() {
@@ -19,6 +22,9 @@ async function bootstrap() {
   await database.connect();
   await cache.connect();
   await storage.ensureDirectories();
+  rescan.startScheduler();
+  monitor.startPoller();
+  backup.startScheduler();
 
   const server = http.createServer(app);
   sockets.init(server);

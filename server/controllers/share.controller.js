@@ -44,6 +44,7 @@ function publicLink(link) {
 const grantPermission = asyncHandler(async (req, res) => {
   const data = parse(validators.shareFile, req.body);
   const file = await ownedFile(req, req.params.fileId);
+  if (file.status !== 'CLEAN' || file.storageArea !== 'files') throw ApiError.forbidden('This file cannot be shared until it passes malware scanning');
   const target = await User.findOne({ _id: toObjectId(data.userId, 'userId'), organizationId: req.organizationId, status: 'active' });
   if (!target) throw ApiError.notFound('User not found in your organization');
   const existing = file.permissions.find((p) => p.userId.toString() === target._id.toString());
@@ -99,6 +100,7 @@ const revokePermission = asyncHandler(async (req, res) => {
 const createLink = asyncHandler(async (req, res) => {
   const data = parse(validators.shareLinkCreate, req.body);
   const file = await ownedFile(req, req.params.fileId);
+  if (file.status !== 'CLEAN' || file.storageArea !== 'files') throw ApiError.forbidden('This file cannot be shared until it passes malware scanning');
   const organization = await Organization.findById(req.organizationId);
   if (!organization.settings.allowExternalLinks) throw ApiError.forbidden('Share links are disabled for this organization');
 
@@ -191,7 +193,7 @@ const linkDownload = asyncHandler(async (req, res) => {
     }
   }
   const file = await File.findOne({ _id: link.fileId, organizationId: link.organizationId, deletedAt: null });
-  if (!file || file.status !== 'CLEAN') throw ApiError.notFound('File is no longer available');
+  if (!file || file.status !== 'CLEAN' || file.storageArea !== 'files') throw ApiError.notFound('File is no longer available');
 
   const plaintext = await decryptFile(storage.resolvePath('files', file.storageName), file.encryption, file._id.toString());
   link.downloadCount += 1;

@@ -23,7 +23,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-const AUTH_FREE = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/csrf'];
+const AUTH_FREE = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/csrf', '/auth/invitations/'];
 
 api.interceptors.response.use(
   (response) => response,

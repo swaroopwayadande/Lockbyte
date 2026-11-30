@@ -8,7 +8,7 @@ import Logo from '../common/Logo';
 
 export default function Topbar({ onMenu }) {
   const navigate = useNavigate();
-  const { user, organization, logout } = useAuth();
+  const { user, organization, workspaces, switchWorkspace, logout } = useAuth();
   const { items, unread, markAllRead, markRead } = useNotifications();
   const [search, setSearch] = useState('');
   const [openPanel, setOpenPanel] = useState(null);
@@ -46,9 +46,37 @@ export default function Topbar({ onMenu }) {
       </form>
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
-        <div className="hidden items-center gap-2 rounded-lg border border-line bg-panel/60 px-3 py-1.5 md:flex">
-          <Building2 className="h-4 w-4 text-accent" />
-          <span className="max-w-[160px] truncate text-xs text-slate-700">{organization?.name || 'Organization'}</span>
+        <div className="relative hidden md:block">
+          <button
+            type="button"
+            onClick={() => setOpenPanel(openPanel === 'workspace' ? null : 'workspace')}
+            className="flex items-center gap-2 rounded-lg border border-line bg-panel/60 px-3 py-1.5 text-slate-700 transition hover:border-accent/40"
+          >
+            <Building2 className="h-4 w-4 text-accent" />
+            <span className="max-w-[160px] truncate text-xs">{organization?.name || 'Workspace'}</span>
+            <ChevronDown className="h-3 w-3 text-muted" />
+          </button>
+          {openPanel === 'workspace' && (
+            <div className="absolute right-0 top-11 z-30 w-64 overflow-hidden rounded-xl border border-line bg-panel py-1 shadow-xl">
+              <p className="px-3 py-2 text-[10px] font-semibold uppercase tracking-wide text-muted">Switch workspace</p>
+              {workspaces.length === 0 && <p className="px-3 py-2 text-xs text-muted">No other workspaces.</p>}
+              {workspaces.map((workspace) => (
+                <button
+                  key={workspace.id}
+                  type="button"
+                  onClick={async () => {
+                    if (workspace.active) { setOpenPanel(null); return; }
+                    await switchWorkspace(workspace.id);
+                    window.location.href = '/app';
+                  }}
+                  className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs hover:bg-slate-100 ${workspace.active ? 'text-accent' : 'text-slate-700'}`}
+                >
+                  <span className="min-w-0 truncate">{workspace.name}</span>
+                  <span className="ml-2 shrink-0 text-[10px] uppercase text-muted">{workspace.type === 'personal' ? 'Personal' : workspace.role}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="relative">

@@ -35,4 +35,16 @@ export const platformService = {
 
   organization: () => api.get('/organizations').then((r) => r.data.data),
   updateOrganization: (payload) => api.patch('/organizations', payload).then((r) => r.data.data),
+
+  members: (params) => api.get('/organizations/members', { params }).then((r) => r.data.data),
+  invitations: (params) => api.get('/organizations/invitations', { params }).then((r) => r.data.data),
+  inviteMember: (payload) => api.post('/organizations/invitations', payload).then((r) => r.data.data),
+  revokeInvitation: (id) => api.post(`/organizations/invitations/${id}/revoke`).then((r) => r.data.data),
+
+  scannerHealth: () => api.get('/admin/scanner').then((r) => r.data.data),
+  quarantinedFiles: (params) => api.get('/admin/quarantine', { params }).then((r) => r.data.data),
+  rescanFile: (id) => api.post(`/admin/files/${id}/rescan`).then((r) => r.data.data),
+  rescanAll: () => api.post('/admin/scans/rescan').then((r) => r.data.data),
+  monitorHealth: () => api.get('/security/monitor/health').then((r) => r.data.data),
+  backupStatus: () => api.get('/admin/backups/status').then((r) => r.data.data),
 };

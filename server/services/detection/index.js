@@ -16,6 +16,7 @@ const RULE_DEFAULTS = [
   ['NEW_IP_LOGIN', 1, config.detection.failedLogin.windowMs, 'MEDIUM'],
   ['PRIVILEGE_CHANGE', 1, config.detection.failedLogin.windowMs, 'HIGH'],
   ['MALWARE_DETECTED', 1, config.detection.failedLogin.windowMs, 'CRITICAL'],
+  ['PROCESS_EXECUTION', 1, config.detection.failedLogin.windowMs, 'HIGH'],
   ['EXPIRED_LINK_ACCESS', 3, config.detection.failedLogin.windowMs, 'MEDIUM'],
 ];
 
@@ -29,6 +30,7 @@ const EVENT_COPY = {
   NEW_IP_LOGIN: ['Login from a new IP address', 'A successful login originated from an IP address not previously seen for this account.'],
   PRIVILEGE_CHANGE: ['Privilege change', 'A user role or privileged setting was changed.'],
   MALWARE_DETECTED: ['Malware detected in upload', 'The malware scanner found a signature in an uploaded file.'],
+  PROCESS_EXECUTION: ['Suspicious process execution', 'The host process monitor recorded a process associated with Lockbyte services or storage.'],
   EXPIRED_LINK_ACCESS: ['Repeated expired link access', 'A share link was repeatedly accessed after expiration.'],
 };
 
@@ -65,7 +67,7 @@ async function evaluate(organizationId, event) {
     const securityEvent = await SecurityEvent.create({
       organizationId,
       type,
-      severity: rule.severity,
+      severity: event.severity || rule.severity,
       title,
       description: event.description || description,
       userId: event.userId || null,

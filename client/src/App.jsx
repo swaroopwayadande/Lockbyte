@@ -7,6 +7,7 @@ import { NotificationProvider } from './context/NotificationContext';
 import AppShell from './components/layout/AppShell';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
+import InvitePage from './pages/InvitePage';
 const OverviewPage = lazy(() => import('./pages/OverviewPage'));
 const FilesPage = lazy(() => import('./pages/FilesPage'));
 const SharedLinksPage = lazy(() => import('./pages/SharedLinksPage'));
@@ -48,6 +49,7 @@ export default function App() {
               <Route path="/" element={<Navigate to="/app" replace />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
+              <Route path="/invite/:token" element={<InvitePage />} />
               <Route path="/share/:token" element={<ShareLinkPage />} />
               <Route path="/app" element={<ProtectedRoute><AppShell /></ProtectedRoute>}>
                 <Route index element={<OverviewPage />} />

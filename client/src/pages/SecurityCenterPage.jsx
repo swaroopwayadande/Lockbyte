@@ -11,6 +11,7 @@ import { Field, Select, Textarea, SearchInput } from '../components/common/Field
 import { useResource } from '../hooks/useResource';
 import { platformService } from '../services/platformService';
 import { useUI } from '../context/UIContext';
+import { useAuth } from '../context/AuthContext';
 import { errorMessage } from '../services/api';
 import { formatDate } from '../utils/format';
 
@@ -28,6 +29,7 @@ function StatGrid({ data, loading }) {
 
 export default function SecurityCenterPage() {
   const { toast } = useUI();
+  const { isAdmin } = useAuth();
   const [page, setPage] = useState(1);
   const [severity, setSeverity] = useState('');
   const [status, setStatus] = useState('');
@@ -41,6 +43,9 @@ export default function SecurityCenterPage() {
   const stats = useResource(() => platformService.securityStats(), []);
   const events = useResource(() => platformService.events({ page, limit: 20, ...(severity ? { severity } : {}), ...(status ? { status } : {}), ...(type ? { type } : {}) }), [page, severity, status, type]);
   const rules = useResource(() => platformService.rules(), [showRules]);
+  const scanner = useResource(() => (isAdmin ? platformService.scannerHealth() : Promise.resolve(null)), [isAdmin]);
+  const monitoring = useResource(() => (isAdmin ? platformService.monitorHealth() : Promise.resolve(null)), [isAdmin]);
+  const backups = useResource(() => (isAdmin ? platformService.backupStatus() : Promise.resolve(null)), [isAdmin]);
 
   function openEvent(event) {
     setSelected(event);
@@ -93,6 +98,55 @@ export default function SecurityCenterPage() {
       </div>
 
       <StatGrid data={stats.data} loading={stats.loading} />
+
+      {isAdmin && (
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="card p-4">
+            <p className="text-xs font-semibold text-slate-900">Malware scanner</p>
+            <p className="mt-2 text-sm">
+              {scanner.loading ? <span className="text-muted">Checking…</span> : scanner.error ? <Badge color="red">Unavailable</Badge> : (
+                <Badge color={scanner.data?.reachable ? 'green' : 'red'} dot>
+                  {scanner.data?.reachable ? 'Healthy' : 'Offline'}
+                </Badge>
+              )}
+            </p>
+            <p className="mt-2 text-[11px] text-muted">
+              {scanner.data?.engineVersion ? `ClamAV ${scanner.data.engineVersion} · signatures ${scanner.data.signatureVersion}` : scanner.data?.error || 'No scanner data'}
+            </p>
+            <p className="mt-1 text-[11px] text-muted">Queue: {scanner.data?.queue?.pending ?? 0} pending · {scanner.data?.queue?.active ?? 0} active</p>
+          </div>
+          <div className="card p-4">
+            <p className="text-xs font-semibold text-slate-900">Process monitor</p>
+            <p className="mt-2 text-sm">
+              {monitoring.loading ? <span className="text-muted">Checking…</span> : monitoring.error || !monitoring.data?.available ? <Badge color="red">Unavailable</Badge> : (
+                <Badge color={monitoring.data?.healthy ? 'green' : 'amber'} dot>{monitoring.data?.healthy ? 'Running' : 'Degraded'}</Badge>
+              )}
+            </p>
+            <p className="mt-2 text-[11px] text-muted">
+              {monitoring.data?.collector ? `Collector: ${monitoring.data.collector}` : monitoring.data?.error || 'No monitor data'}
+            </p>
+            <p className="mt-1 text-[11px] text-muted">{stats.data?.processAlerts ?? 0} high-severity process alerts</p>
+          </div>
+          <div className="card p-4">
+            <p className="text-xs font-semibold text-slate-900">Backups</p>
+            <p className="mt-2 text-sm">
+              {backups.loading ? <span className="text-muted">Checking…</span> : !backups.data?.available ? <Badge color="red">Unavailable</Badge> : (
+                <Badge color={backups.data?.lastSuccess ? 'green' : 'amber'} dot>
+                  {backups.data?.lastSuccess ? 'Last backup verified' : 'No successful backup'}
+                </Badge>
+              )}
+            </p>
+            <p className="mt-2 text-[11px] text-muted">{backups.data?.lastSuccess?.createdAt ? `Last: ${formatDate(backups.data.lastSuccess.createdAt)}` : backups.data?.error || 'No backup data'}</p>
+            <p className="mt-1 text-[11px] text-muted">{backups.data?.failedBackups ?? 0} failed backups</p>
+          </div>
+        </div>
+      )}
+
+      {isAdmin && (
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={() => { stats.reload(); events.reload(); scanner.reload(); monitoring.reload(); backups.reload(); }}>Refresh health</Button>
+        </div>
+      )}
 
       {showRules && (
         <div className="card overflow-hidden">

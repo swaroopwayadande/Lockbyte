@@ -25,9 +25,21 @@ const fileSchema = new mongoose.Schema(
     sha256: { type: String, required: true },
     status: {
       type: String,
-      enum: ['UPLOADING', 'QUARANTINED', 'CLEAN', 'INFECTED', 'REJECTED', 'FAILED'],
-      default: 'UPLOADING',
+      enum: [
+        'UPLOADING', 'PENDING', 'SCANNING', 'QUARANTINED', 'CLEAN', 'INFECTED',
+        'ERROR', 'SKIPPED_DEV', 'REJECTED', 'FAILED',
+      ],
+      default: 'PENDING',
     },
+    // Encrypted bytes live in quarantine until a scan says CLEAN.
+    storageArea: { type: String, enum: ['files', 'quarantine'], default: 'quarantine' },
+    category: { type: String, default: null },
+    riskLevel: { type: String, enum: ['low', 'medium', 'high', null], default: null },
+    previewPolicy: { type: String, enum: ['inline', 'download', 'none', null], default: null },
+    signatureVerified: { type: Boolean, default: false },
+    activeContent: { type: Boolean, default: false },
+    archive: { type: mongoose.Schema.Types.Mixed, default: null },
+    lastScanAt: { type: Date, default: null },
     encryption: {
       algorithm: { type: String, enum: ['aes-256-gcm'], required: true },
       keyVersion: { type: String, required: true },
@@ -50,6 +62,7 @@ fileSchema.index({ organizationId: 1, ownerId: 1, deletedAt: 1 });
 fileSchema.index({ organizationId: 1, folderId: 1, deletedAt: 1 });
 fileSchema.index({ 'permissions.userId': 1, deletedAt: 1 });
 fileSchema.index({ organizationId: 1, createdAt: -1 });
+fileSchema.index({ organizationId: 1, status: 1, lastScanAt: 1 });
 
 fileSchema.virtual('isShared').get(function () {
   return this.permissions.length > 0;

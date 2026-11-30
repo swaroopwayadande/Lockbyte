@@ -1,0 +1,41 @@
+# Lockbyte process execution monitor configuration.
+# Keep this narrowly scoped: only Lockbyte-related processes, accounts and paths.
+collector: auto            # auto | auditd | psutil
+audit_log: /var/log/audit/audit.log
+poll_interval_seconds: 1.0
+socket_path: /tmp/lockbyte-process-monitor.sock
+log_path: /tmp/lockbyte-process-monitor.jsonl
+pid_file: /tmp/lockbyte-process-monitor.pid
+max_log_bytes: 10485760
+backup_count: 3
+dedup_window_seconds: 30
+alert_min_severity: MEDIUM
+
+# Basenames of processes that belong to the Lockbyte stack.
+monitored_processes:
+  - node
+  - npm
+  - clamd
+  - clamscan
+  - clamdscan
+  - python3
+  - python
+
+# Optional OS accounts dedicated to Lockbyte. Empty means no user filter.
+service_accounts: []
+
+# Any execution from these paths is in scope (uploads, quarantine, temp dirs).
+monitored_paths:
+  - ./server/storage/temp
+  - ./server/storage/quarantine
+  - ./server/storage/files
+  - /tmp/opencode/lockbyte-clamd
+
+# Known-good executables used by Lockbyte itself; these produce INFO events
+# only and never trigger HIGH/CRITICAL rules by themselves.
+known_good:
+  - /usr/sbin/clamd
+  - /usr/bin/clamdscan
+  - /usr/bin/node
+  - /usr/bin/python3
+  - /bin/ls

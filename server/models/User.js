@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
     passwordHash: { type: String, required: true, select: false },
     organizationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Organization', required: true },
-    role: { type: String, enum: ['ADMIN', 'MANAGER', 'EMPLOYEE'], default: 'EMPLOYEE' },
+    role: { type: String, enum: ['ADMIN', 'MANAGER', 'EMPLOYEE', 'VIEWER'], default: 'EMPLOYEE' },
     status: { type: String, enum: ['active', 'suspended'], default: 'active' },
     mfaEnabled: { type: Boolean, default: false },
     mfaConfigId: { type: mongoose.Schema.Types.ObjectId, ref: 'MFAConfiguration' },

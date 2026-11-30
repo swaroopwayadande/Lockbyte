@@ -100,6 +100,90 @@ function encryptBuffer(plaintext, fileContext) {
   };
 }
 
+/**
+ * Encrypt a file on disk in 1 MiB authenticated chunks, writing ciphertext to
+ * a separate file. The plaintext is never held in memory as a whole.
+ */
+async function encryptFile(inputPath, outputPath, fileContext) {
+  const DEK = crypto.randomBytes(32);
+  const baseIv = crypto.randomBytes(BASE_IV_BYTES);
+  const authTags = [];
+  const input = await fs.open(inputPath, 'r');
+  const output = await fs.open(outputPath, 'wx', 0o600);
+  const buffer = Buffer.alloc(CHUNK_SIZE);
+  let counter = 0;
+  try {
+    for (;;) {
+      // eslint-disable-next-line no-await-in-loop
+      const { bytesRead } = await input.read(buffer, 0, CHUNK_SIZE, null);
+      if (bytesRead === 0) break;
+      const chunk = buffer.subarray(0, bytesRead);
+      const cipher = crypto.createCipheriv(ALGORITHM, DEK, chunkIv(baseIv, counter));
+      cipher.setAAD(aad(fileContext, counter));
+      const encrypted = Buffer.concat([cipher.update(chunk), cipher.final()]);
+      // eslint-disable-next-line no-await-in-loop
+      await output.write(encrypted);
+      authTags.push(cipher.getAuthTag().toString('base64'));
+      counter += 1;
+    }
+    const { wrappedKey, keyVersion } = wrapKey(DEK);
+    return {
+      metadata: {
+        algorithm: ALGORITHM,
+        keyVersion,
+        wrappedKey,
+        iv: baseIv.toString('base64'),
+        authTags,
+        chunkSize: CHUNK_SIZE,
+      },
+      chunks: counter,
+    };
+  } catch (error) {
+    await fs.unlink(outputPath).catch(() => {});
+    throw error;
+  } finally {
+    DEK.fill(0);
+    await input.close().catch(() => {});
+    await output.close().catch(() => {});
+  }
+}
+
+/** Decrypt an encrypted file to a temporary plaintext path (for rescanning). */
+async function decryptFileToPath(storagePath, outputPath, metadata, fileContext) {
+  const DEK = unwrapKey(metadata.wrappedKey, metadata.keyVersion);
+  const input = await fs.open(storagePath, 'r');
+  const output = await fs.open(outputPath, 'wx', 0o600);
+  try {
+    const baseIv = Buffer.from(metadata.iv, 'base64');
+    if (baseIv.length !== BASE_IV_BYTES) throw new Error('Invalid IV');
+    const chunkSize = metadata.chunkSize;
+    const buffer = Buffer.alloc(chunkSize + 16);
+    let counter = 0;
+    for (;;) {
+      // eslint-disable-next-line no-await-in-loop
+      const { bytesRead } = await input.read(buffer, 0, buffer.length, null);
+      if (bytesRead === 0) break;
+      if (!metadata.authTags[counter]) throw new Error('Missing authentication tag');
+      const decipher = crypto.createDecipheriv(ALGORITHM, DEK, chunkIv(baseIv, counter));
+      decipher.setAAD(aad(fileContext, counter));
+      decipher.setAuthTag(Buffer.from(metadata.authTags[counter], 'base64'));
+      const plaintext = Buffer.concat([decipher.update(buffer.subarray(0, bytesRead)), decipher.final()]);
+      // eslint-disable-next-line no-await-in-loop
+      await output.write(plaintext);
+      counter += 1;
+    }
+    if (counter !== metadata.authTags.length) throw new Error('Chunk count mismatch - possible truncation');
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    logger.error('File decryption to path failed', { fileContext, reason: error.message });
+    throw ApiError.internal('File integrity check failed');
+  } finally {
+    DEK.fill(0);
+    await input.close().catch(() => {});
+    await output.close().catch(() => {});
+  }
+}
+
 /** Decrypt and authenticate a file from disk, verifying every chunk tag. */
 async function decryptFile(storagePath, metadata, fileContext) {
   const DEK = unwrapKey(metadata.wrappedKey, metadata.keyVersion);
@@ -143,7 +227,9 @@ function rewrapMetadata(metadata) {
 
 module.exports = {
   encryptBuffer,
+  encryptFile,
   decryptFile,
+  decryptFileToPath,
   rewrapMetadata,
   unwrapKey,
   wrapKey,

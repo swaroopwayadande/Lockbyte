@@ -2,6 +2,7 @@
 
 const path = require('path');
 const dotenv = require('dotenv');
+const fileTypes = require('./file-types');
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
@@ -71,19 +72,48 @@ const config = {
 
   storage: {
     root: path.resolve(process.cwd(), process.env.STORAGE_ROOT || './storage'),
-    maxFileSizeBytes: int('MAX_FILE_SIZE_MB', 50) * 1024 * 1024,
+    maxFileSizeBytes: int('MAX_FILE_SIZE_MB', 100) * 1024 * 1024,
     maxFilesPerUpload: int('MAX_FILES_PER_UPLOAD', 10),
-    allowedExtensions: csv(
-      'ALLOWED_FILE_EXTENSIONS',
-      ['txt', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'csv', 'json', 'zip']
-    ).map((e) => e.replace(/^\./, '').toLowerCase()),
+    // Uploads are written to disk first; they are never buffered whole in RAM.
+    uploadTempDir: path.resolve(process.cwd(), process.env.UPLOAD_TEMP_DIR || './storage/temp'),
+    categories: csv('FILE_TYPE_CATEGORIES', fileTypes.DEFAULT_CATEGORIES)
+      .map((c) => c.toLowerCase())
+      .filter((c) => fileTypes.CATEGORIES.includes(c)),
+    highRiskEnabled: bool('HIGH_RISK_FILES_ENABLED', false),
+    deniedExtensions: csv('DENIED_FILE_EXTENSIONS', []).map((e) => e.replace(/^\./, '').toLowerCase()),
+    allowedExtensions: (() => {
+      const explicit = csv('ALLOWED_FILE_EXTENSIONS', []);
+      if (explicit.length) return explicit.map((e) => e.replace(/^\./, '').toLowerCase());
+      const categories = csv('FILE_TYPE_CATEGORIES', fileTypes.DEFAULT_CATEGORIES).map((c) => c.toLowerCase());
+      if (bool('HIGH_RISK_FILES_ENABLED', false) && !categories.includes('high-risk')) categories.push('high-risk');
+      return fileTypes.extensionsForCategories(categories);
+    })(),
+  },
+
+  archive: {
+    // Archive metadata is inspected before the file is accepted. These limits
+    // protect against ZIP bombs and recursive expansion.
+    maxEntries: int('ARCHIVE_MAX_ENTRIES', 5000),
+    maxExpandedBytes: int('ARCHIVE_MAX_EXPANDED_MB', 500) * 1024 * 1024,
+    maxCompressionRatio: int('ARCHIVE_MAX_RATIO', 100),
+    maxDepth: int('ARCHIVE_MAX_DEPTH', 1),
+    inspectionTimeoutMs: int('ARCHIVE_INSPECTION_TIMEOUT_MS', 15000),
+    allowEncrypted: bool('ARCHIVE_ALLOW_ENCRYPTED', false),
+    requireInspection: bool('ARCHIVE_REQUIRE_INSPECTION', true),
   },
 
   malware: {
     enabled: bool('MALWARE_SCANNING_ENABLED', isProduction),
     host: process.env.CLAMAV_HOST || '127.0.0.1',
     port: int('CLAMAV_PORT', 3310),
-    timeoutMs: int('CLAMAV_TIMEOUT_MS', 15000),
+    timeoutMs: int('CLAMAV_TIMEOUT_MS', 30000),
+    concurrency: Math.max(1, int('CLAMAV_CONCURRENCY', 2)),
+    queueLimit: Math.max(1, int('CLAMAV_QUEUE_LIMIT', 100)),
+    rescanEnabled: bool('MALWARE_RESCAN_ENABLED', true),
+    rescanIntervalHours: Math.max(1, int('MALWARE_RESCAN_INTERVAL_HOURS', 24)),
+    rescanBatchSize: Math.max(1, int('MALWARE_RESCAN_BATCH_SIZE', 25)),
+    // Test-only deterministic verdict. Refused outside NODE_ENV=test.
+    testResult: isTest ? (process.env.CLAMAV_TEST_RESULT || 'clean').toLowerCase() : null,
   },
 
   rateLimit: {
@@ -117,6 +147,21 @@ const config = {
 
   socket: {
     corsOrigin: process.env.SOCKET_CORS_ORIGIN || process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  },
+
+  backup: {
+    enabled: bool('BACKUP_ENABLED', false),
+    command: process.env.BACKUP_COMMAND || path.resolve(__dirname, '../../scripts/backup/lockbyte-backup.js'),
+    scheduleHours: Math.max(1, int('BACKUP_SCHEDULE_HOURS', 24)),
+  },
+
+  processMonitor: {
+    enabled: bool('PROCESS_MONITOR_ENABLED', true),
+    socketPath: process.env.PROCESS_MONITOR_SOCKET || '/tmp/lockbyte-process-monitor.sock',
+    pollIntervalMs: int('PROCESS_MONITOR_POLL_MS', 30000),
+    // Security alerts are tenant-scoped. Set this to the workspace that owns
+    // the monitored host; file-related events can override it.
+    organizationId: process.env.PROCESS_MONITOR_ORGANIZATION_ID || null,
   },
 };
 
