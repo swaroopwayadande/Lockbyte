@@ -1,0 +1,1 @@
+Harmless sample text for scan-interface tests.

@@ -4,9 +4,8 @@
 
 ## Implemented but partial
 
-- **Downloads** decrypt into a response buffer; true streaming download/progress is planned.
 - **Process monitor** prefers auditd but this host used the psutil fallback, which can miss short-lived processes. Health reports this explicitly. eBPF is not implemented.
-- **Backups** use the native encrypted tar format with local destinations. Restic/Borg adapters and remote object storage are planned; no remote backup target is implemented.
+- **Backups** use the native encrypted tar format with local destinations. Restic/Borg adapters and remote object storage are planned; no remote backup target is implemented. Live MongoDB backup/restore was verified against a separate test database.
 - **Key recovery** relies on keeping the passphrase and (optionally) `.env` separate. No HSM/KMS or automated escrow.
 - **Roles** keep legacy names (`ADMIN/MANAGER/EMPLOYEE`) for compatibility; invitation roles map onto them.
 - **File versions and resumable uploads** are not implemented; duplicate detection, trash/soft-delete and folders are.
@@ -14,7 +13,7 @@
 
 ## Planned / not supported
 
-- YARA and additional scanning engines, tamper-evident audit chain, event correlation engine.
+- A YARA adapter and extensible engine interface are implemented but YARA itself is optional and not installed here. Tamper-evident audit chain and event correlation engine are planned.
 - Automatic response actions from the process monitor (disabled by design).
 - Email/SMTP notifications, passwordless auth, external identity providers.
 - Object storage, multi-node/shared filesystem, Kubernetes.

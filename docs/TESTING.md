@@ -17,7 +17,7 @@ npm --prefix server run test:live           # optional live ClamAV E2E
 
 | Suite | Result |
 |---|---|
-| Backend (Vitest) | 8 files, **38 tests passed** |
+| Backend (Vitest) | 9 files, **40 tests passed** |
 | Frontend (Vitest) | 4 files, **13 tests passed** |
 | Process monitor (unittest) | **12 tests passed** |
 | Backup engine (node:test) | **5 tests passed** |
@@ -25,6 +25,9 @@ npm --prefix server run test:live           # optional live ClamAV E2E
 | Live ClamAV `VERSION` / health | ✅ ClamAV 1.4.6, signatures 28196 |
 | Live EICAR scan via INSTREAM | ✅ `Eicar-Test-Signature FOUND` |
 | Live clean scan via INSTREAM | ✅ `stream: OK` |
+| Live API (personal register, clean upload, EICAR upload, blocked download) | ✅ `CLEAN`, `QUARANTINED`, HTTP 403 |
+| Live streamed download + temp cleanup | ✅ content matched, 0 temp leftovers |
+| Live MongoDB backup → verify → file restore → DB restore | ✅ verified, collections restored to a separate test DB |
 
 ## Coverage highlights
 
@@ -35,4 +38,4 @@ npm --prefix server run test:live           # optional live ClamAV E2E
 - Monitor: audit parsing, redaction, rules, scope, dedup, health, JSONL rotation.
 - Backup: encryption round trip, wrong/corrupt passphrase, lock, unsafe paths, full backup → verify → restore to temp.
 
-No real malware was executed. The live API integration was not completed because no `mongod` binary was available in this environment; the scanner itself was verified directly.
+No real malware was executed. Live integration used a dedicated MongoDB on port 27018 (to avoid another project already using 27017) and the EICAR test file, which ClamAV correctly flagged. No existing user data was modified.

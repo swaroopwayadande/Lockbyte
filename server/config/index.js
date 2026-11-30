@@ -112,6 +112,12 @@ const config = {
     rescanEnabled: bool('MALWARE_RESCAN_ENABLED', true),
     rescanIntervalHours: Math.max(1, int('MALWARE_RESCAN_INTERVAL_HOURS', 24)),
     rescanBatchSize: Math.max(1, int('MALWARE_RESCAN_BATCH_SIZE', 25)),
+    // Optional secondary engine. Never enabled unless explicitly configured.
+    yara: {
+      enabled: bool('YARA_ENABLED', false),
+      rulesPath: process.env.YARA_RULES_PATH || '',
+      timeoutMs: int('YARA_TIMEOUT_MS', 30000),
+    },
     // Test-only deterministic verdict. Refused outside NODE_ENV=test.
     testResult: isTest ? (process.env.CLAMAV_TEST_RESULT || 'clean').toLowerCase() : null,
   },

@@ -4,6 +4,8 @@ const crypto = require('crypto');
 const mongoose = require('mongoose');
 const multer = require('multer');
 const fs = require('fs/promises');
+const { createReadStream } = require('fs');
+const path = require('path');
 const config = require('../config');
 const { File, Folder, MalwareScan, ShareLink } = require('../models');
 const { parse } = require('../utils/validate');
@@ -16,6 +18,7 @@ const { validateFile } = require('../services/file/validation');
 const encryption = require('../services/encryption');
 const storage = require('../services/storage');
 const malware = require('../services/malware');
+const { scanFileWithEngines } = require('../services/malware/engines');
 const scanQueue = require('../services/malware/queue');
 const audit = require('../services/audit');
 const detection = require('../services/detection');
@@ -179,7 +182,7 @@ const uploadFiles = asyncHandler(async (req, res) => {
       await file.save();
 
       // eslint-disable-next-line no-await-in-loop
-      const scan = await scanQueue.run(() => malware.scanFile(uploaded.path), `upload:${file._id}`);
+      const scan = await scanQueue.run(() => scanFileWithEngines(uploaded.path), `upload:${file._id}`);
 
       scanRecord.status = scan.status;
       scanRecord.engine = scan.engine || 'ClamAV';
@@ -268,10 +271,18 @@ async function sendFile(req, res, inline) {
     throw ApiError.forbidden('This file is not available for download');
   }
   const safeInline = Boolean(inline) && file.previewPolicy === 'inline';
-  let plaintext;
+  // Decrypt to a private temp file, then stream it. The plaintext is never
+  // held in memory as a whole, even for a 100 MB file.
+  const tempPath = path.join(config.storage.uploadTempDir, `download-${crypto.randomBytes(16).toString('hex')}.tmp`);
   try {
-    plaintext = await encryption.decryptFile(storage.resolvePath('files', file.storageName), file.encryption, file._id.toString());
+    await encryption.decryptFileToPath(
+      storage.resolvePath('files', file.storageName),
+      tempPath,
+      file.encryption,
+      file._id.toString()
+    );
   } catch (error) {
+    await fs.unlink(tempPath).catch(() => {});
     logger.error('Download decryption failed', { fileId: file._id, reason: error.message });
     throw ApiError.internal('Unable to decrypt file');
   }
@@ -287,12 +298,24 @@ async function sendFile(req, res, inline) {
   res.set({
     'Content-Type': safeInline ? file.mimeType : 'application/octet-stream',
     'Content-Disposition': `${safeInline ? 'inline' : 'attachment'}; filename="${safeName}"`,
-    'Content-Length': String(plaintext.length),
+    'Content-Length': String(file.size),
     'X-Content-Type-Options': 'nosniff',
     'Cache-Control': 'private, no-store',
   });
   if (safeInline) res.set('Content-Security-Policy', "default-src 'none'; sandbox");
-  return res.send(plaintext);
+
+  const stream = createReadStream(tempPath);
+  const cleanup = () => {
+    stream.destroy();
+    fs.unlink(tempPath).catch(() => {});
+  };
+  res.on('close', cleanup);
+  stream.on('error', (error) => {
+    logger.error('Download stream failed', { fileId: file._id, reason: error.message });
+    if (!res.headersSent) res.status(500).json({ success: false, error: 'Unable to stream file' });
+    else res.destroy(error);
+  });
+  return stream.pipe(res);
 }
 
 const download = asyncHandler(async (req, res) => sendFile(req, res, false));

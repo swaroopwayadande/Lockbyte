@@ -15,7 +15,7 @@ All paths are configurable via `STORAGE_ROOT` / `UPLOAD_TEMP_DIR`. `services/sto
 
 ## Large files
 
-Multer writes uploads to disk, validation reads only headers plus streamed hashes, encryption is streamed in 1 MiB chunks, and ClamAV receives a stream. A 100 MB upload does not require a 100 MB in-memory buffer. Downloads currently decrypt to a response buffer; streaming download is planned.
+Multer writes uploads to disk, validation reads only headers plus streamed hashes, encryption is streamed in 1 MiB chunks, and ClamAV receives a stream. A 100 MB upload does not require a 100 MB in-memory buffer. Downloads and share-link downloads decrypt to a private temp file and stream to the response, so plaintext is never held in memory as a whole; the temp file is removed on completion or error.
 
 Limits must be consistent across layers (reverse proxy `client_max_body_size`, Express/Multer, `MAX_FILE_SIZE_MB`, ClamAV `StreamMaxLength`). The supplied ClamAV config uses 110 MB so it can handle a 100 MB upload.
 

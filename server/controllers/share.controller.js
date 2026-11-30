@@ -1,7 +1,12 @@
 'use strict';
 
 const bcrypt = require('bcryptjs');
+const nodeCrypto = require('crypto');
+const fs = require('fs/promises');
+const { createReadStream } = require('fs');
+const path = require('path');
 const config = require('../config');
+const logger = require('../config/logger');
 const { File, ShareLink, User, Organization } = require('../models');
 const { parse } = require('../utils/validate');
 const validators = require('../validators');
@@ -10,7 +15,7 @@ const asyncHandler = require('../utils/asyncHandler');
 const { pagination, toObjectId, clientIp, userAgent, safeString } = require('../utils/http');
 const { canAccessFile } = require('../middleware/rbac');
 const { randomToken, hashToken } = require('../services/crypto');
-const { decryptFile } = require('../services/encryption');
+const { decryptFileToPath } = require('../services/encryption');
 const storage = require('../services/storage');
 const audit = require('../services/audit');
 const detection = require('../services/detection');
@@ -195,7 +200,19 @@ const linkDownload = asyncHandler(async (req, res) => {
   const file = await File.findOne({ _id: link.fileId, organizationId: link.organizationId, deletedAt: null });
   if (!file || file.status !== 'CLEAN' || file.storageArea !== 'files') throw ApiError.notFound('File is no longer available');
 
-  const plaintext = await decryptFile(storage.resolvePath('files', file.storageName), file.encryption, file._id.toString());
+  const tempPath = path.join(config.storage.uploadTempDir, `share-${nodeCrypto.randomBytes(16).toString('hex')}.tmp`);
+  try {
+    await decryptFileToPath(
+      storage.resolvePath('files', file.storageName),
+      tempPath,
+      file.encryption,
+      file._id.toString()
+    );
+  } catch (error) {
+    await fs.unlink(tempPath).catch(() => {});
+    logger.error('Share download decryption failed', { reason: error.message });
+    throw ApiError.internal('Unable to decrypt file');
+  }
   link.downloadCount += 1;
   link.lastAccessedAt = new Date();
   link.accessLog.push({ at: new Date(), ip: clientIp(req), userAgent: userAgent(req), outcome: 'DOWNLOADED' });
@@ -211,11 +228,22 @@ const linkDownload = asyncHandler(async (req, res) => {
   res.set({
     'Content-Type': 'application/octet-stream',
     'Content-Disposition': `attachment; filename="${safeName}"`,
-    'Content-Length': String(plaintext.length),
+    'Content-Length': String(file.size),
     'X-Content-Type-Options': 'nosniff',
     'Cache-Control': 'private, no-store',
   });
-  res.send(plaintext);
+  const stream = createReadStream(tempPath);
+  const cleanup = () => {
+    stream.destroy();
+    fs.unlink(tempPath).catch(() => {});
+  };
+  res.on('close', cleanup);
+  stream.on('error', (error) => {
+    logger.warn('Share download stream failed', { reason: error.message });
+    if (!res.headersSent) res.status(500).json({ success: false, error: 'Unable to stream file' });
+    else res.destroy(error);
+  });
+  stream.pipe(res);
 });
 
 module.exports = {

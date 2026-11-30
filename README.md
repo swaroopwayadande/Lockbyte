@@ -10,7 +10,7 @@ Lockbyte is a self-hostable personal cloud drive with optional organization work
 
 Every displayed metric comes from MongoDB aggregation and every security alert is produced by a server-side detection rule.
 
-> **Status:** 38 backend tests, 13 frontend tests, 12 process-monitor tests and 5 backup tests pass. Live ClamAV health and EICAR detection were verified. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) for what remains. Canonical docs: [docs/README.md](docs/README.md).
+> **Status:** 40 backend tests, 13 frontend tests, 12 process-monitor tests and 5 backup tests pass. Live ClamAV/EICAR, live API, streamed downloads and a live MongoDB backup/restore drill were verified. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) for what remains. Canonical docs: [docs/README.md](docs/README.md).
 
 ## Features
 
