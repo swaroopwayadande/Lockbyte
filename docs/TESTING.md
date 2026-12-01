@@ -6,8 +6,8 @@
 
 ```
 npm test                                   # backend + frontend
-npm --prefix server test                    # 8 backend files
-npm --prefix client test                    # 4 frontend files
+npm --prefix server test                    # 9 backend files
+npm --prefix client test                    # 5 frontend files
 python3 -m unittest discover -s security/process_monitor/tests -v
 node --test scripts/backup/tests/*.test.js
 npm --prefix server run test:live           # optional live ClamAV E2E
@@ -18,7 +18,7 @@ npm --prefix server run test:live           # optional live ClamAV E2E
 | Suite | Result |
 |---|---|
 | Backend (Vitest) | 9 files, **40 tests passed** |
-| Frontend (Vitest) | 4 files, **13 tests passed** |
+| Frontend (Vitest) | 5 files, **14 tests passed** |
 | Process monitor (unittest) | **12 tests passed** |
 | Backup engine (node:test) | **5 tests passed** |
 | `npm --prefix client run build` | ✅ built successfully |

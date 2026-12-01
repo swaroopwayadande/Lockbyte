@@ -8,7 +8,7 @@ npm run test:server   # backend
 npm run test:client   # frontend
 ```
 
-Last verified run: **29 backend tests and 13 frontend tests passed**, plus the live ClamAV E2E check and zero production dependency vulnerabilities.
+Last verified run: **40 backend tests and 14 frontend tests passed**, plus the live ClamAV E2E check and zero production dependency vulnerabilities.
 
 ## Backend (Vitest + Supertest)
 
@@ -40,6 +40,7 @@ This test found and fixed a real bug in the malware-user-notification call.
 | `login.test.jsx` | credential login, MFA step, backend error display |
 | `files.test.jsx` | empty state, real API data, upload dialog, error state |
 | `admin.test.jsx` | backend-derived metrics, error state |
+| `security.test.jsx` | Security Center alerts, scanner health and review dialog |
 | `format.test.js` | formatting utilities |
 
 ## Notes

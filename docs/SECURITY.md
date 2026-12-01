@@ -15,7 +15,7 @@
 
 ## Carried out
 
-- 38 backend tests and 13 frontend tests pass, covering RBAC/IDOR, NoSQL injection, MFA, encryption tampering, upload validation, malware states, workspaces and invitations.
+- 40 backend tests and 14 frontend tests pass, covering RBAC/IDOR, NoSQL injection, MFA, encryption tampering, upload validation, malware states, workspaces and invitations.
 - Live ClamAV health, clean scan and EICAR detection verified.
 - Process monitor unit tests and a harmless `test-rules` exercise pass.
 - Backup encryption/verification/restore-to-temp tests pass.

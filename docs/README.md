@@ -27,3 +27,4 @@ This folder is the canonical documentation set. The older numbered documents rem
 - Security model: [SECURITY.md](SECURITY.md), [THREAT_MODEL.md](THREAT_MODEL.md)
 - Remaining gaps: [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)
 - Test results: [TESTING.md](TESTING.md)
+- Full project report: [PROJECT_REPORT.md](PROJECT_REPORT.md) · [PDF](PROJECT_REPORT.pdf)

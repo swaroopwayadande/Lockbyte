@@ -7,7 +7,7 @@ import { EmptyState, ErrorState, TableSkeleton } from '../components/common/Feed
 import Pagination from '../components/common/Pagination';
 import Modal from '../components/common/Modal';
 import Button from '../components/common/Button';
-import { Field, Select, Textarea, SearchInput } from '../components/common/Fields';
+import { Field, Input, Select, Textarea, SearchInput } from '../components/common/Fields';
 import { useResource } from '../hooks/useResource';
 import { platformService } from '../services/platformService';
 import { useUI } from '../context/UIContext';

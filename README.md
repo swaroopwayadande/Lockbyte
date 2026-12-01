@@ -10,7 +10,7 @@ Lockbyte is a self-hostable personal cloud drive with optional organization work
 
 Every displayed metric comes from MongoDB aggregation and every security alert is produced by a server-side detection rule.
 
-> **Status:** 40 backend tests, 13 frontend tests, 12 process-monitor tests and 5 backup tests pass. Live ClamAV/EICAR, live API, streamed downloads and a live MongoDB backup/restore drill were verified. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) for what remains. Canonical docs: [docs/README.md](docs/README.md).
+> **Status:** 40 backend tests, 14 frontend tests, 12 process-monitor tests and 5 backup tests pass. Live ClamAV/EICAR, live API, streamed downloads and a live MongoDB backup/restore drill were verified. See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) for what remains. Canonical docs: [docs/README.md](docs/README.md). Project report: [Markdown](docs/PROJECT_REPORT.md) · [PDF](docs/PROJECT_REPORT.pdf).
 
 ## Features
 
@@ -81,8 +81,8 @@ Full instructions: [docs/17-installation.md](docs/17-installation.md) and [docs/
 
 ```bash
 npm test              # backend + frontend
-npm run test:server   # 29 backend tests (Supertest + in-memory MongoDB)
-npm run test:client   # 13 frontend tests (Vitest + React Testing Library)
+npm run test:server   # 40 backend tests (Supertest + in-memory MongoDB)
+npm run test:client   # 14 frontend tests (Vitest + React Testing Library)
 npm --prefix server run test:live   # live ClamAV E2E (requires clamd on :3310)
 ```
 

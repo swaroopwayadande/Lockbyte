@@ -48,7 +48,7 @@ export default function AdminOverviewPage() {
               <div className="flex items-center gap-3 rounded-lg border border-line bg-panel2/40 p-3">
                 <Bug className="h-5 w-5 text-amber-700" /><span className="text-xs text-slate-800">Malware blocked</span><span className="ml-auto text-lg font-semibold text-slate-900">{d.malwareDetections}</span>
               </div>
-              {Object.entries(d.filesByStatus || {}).map(([status, count]) => (
+              {(d.filesByStatus || []).map(({ _id: status, count }) => (
                 <div key={status} className="flex items-center gap-3 rounded-lg border border-line bg-panel2/30 p-3">
                   <FileText className="h-4 w-4 text-muted" /><span className="text-xs text-slate-700">Files · {status}</span><span className="ml-auto text-sm font-medium text-slate-900">{count}</span>
                 </div>

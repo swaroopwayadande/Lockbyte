@@ -20,7 +20,7 @@ describe('AdminOverviewPage', () => {
     vi.clearAllMocks();
     mocks.overview.mockResolvedValue({
       users: 12, files: 48, storageBytes: 2 * 1024 * 1024, activeLinks: 5,
-      alerts: 3, malwareDetections: 1, recentActivity: [], filesByStatus: { CLEAN: 48 },
+      alerts: 3, malwareDetections: 1, recentActivity: [], filesByStatus: [{ _id: 'CLEAN', count: 48 }],
     });
   });
 
@@ -31,6 +31,7 @@ describe('AdminOverviewPage', () => {
     expect(screen.getByText('2.0 MB')).toBeInTheDocument();
     expect(screen.getByText('5')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
+    expect(screen.getByText('Files · CLEAN')).toBeInTheDocument();
   });
 
   it('shows an error state when the API fails', async () => {
