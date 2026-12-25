@@ -75,7 +75,13 @@ Full instructions: [docs/17-installation.md](docs/17-installation.md) and [docs/
 
 ## Screenshots
 
-> Placeholder: add captures of the Overview, My Files, Security Center and Admin dashboard here.
+| Overview | My Files |
+| --- | --- |
+| ![Lockbyte Overview dashboard showing security event totals, a 14-day events chart, alert severity distribution and recent incidents with dummy data](docs/screenshots/overview.png) | ![Lockbyte My Files page showing dummy folders and files with clean and quarantined scan states, sizes and upload dates](docs/screenshots/my-files.png) |
+
+| Security Center | Admin dashboard |
+| --- | --- |
+| ![Lockbyte Security Center showing rule-generated alerts, scanner and monitor health, event charts and an incident table with dummy data](docs/screenshots/security-center.png) | ![Lockbyte Administration dashboard showing dummy organization totals, recent activity volume and risk indicators](docs/screenshots/admin-dashboard.png) |
 
 ## Testing
 
@@ -97,6 +103,10 @@ See [docs/19-testing.md](docs/19-testing.md). The backend tests cover registrati
 - Audit records are append-only at the Mongoose layer; there are no update/delete routes.
 
 Details: [docs/16-security-controls.md](docs/16-security-controls.md).
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
 
 ## Documentation index
 
