@@ -104,6 +104,10 @@ See [docs/19-testing.md](docs/19-testing.md). The backend tests cover registrati
 
 Details: [docs/16-security-controls.md](docs/16-security-controls.md).
 
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
+
 ## Documentation index
 
 See [docs/README.md](docs/README.md) for all 20 design and operations documents.

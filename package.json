@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Lockbyte - secure file sharing and threat detection platform",
+  "license": "Apache-2.0",
   "scripts": {
     "setup": "npm install && npm --prefix server install && npm --prefix client install",
     "dev": "npm --prefix server run dev & npm --prefix client run dev",
