@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lockbyte — Secure File Sharing &amp; Threat Detection Platform</title>
+  <meta name="description" content="Lockbyte is a self-hostable, encrypted file-sharing and threat-detection platform with AES-256-GCM encryption, fail-closed ClamAV scanning, MFA, RBAC, audit logs and verified backups.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://swaroopwayadande.github.io/lockbyte.io/">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lockbyte">
+  <meta property="og:title" content="Lockbyte — Share Freely. Protect Relentlessly.">
+  <meta property="og:description" content="Self-hostable secure file sharing with per-file AES-256-GCM encryption, fail-closed ClamAV scanning, MFA, RBAC, audit trails, process monitoring and verified backups.">
+  <meta property="og:url" content="https://swaroopwayadande.github.io/lockbyte.io/">
+  <meta property="og:image" content="https://swaroopwayadande.github.io/lockbyte.io/assets/screenshots/overview.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="1280">
+  <meta property="og:image:alt" content="Lockbyte Overview dashboard showing security events, alert severity and workspace summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lockbyte — Share Freely. Protect Relentlessly.">
+  <meta name="twitter:description" content="Self-hostable secure file sharing with per-file AES-256-GCM encryption, fail-closed ClamAV scanning, MFA, RBAC, audit trails and verified backups.">
+  <meta name="twitter:image" content="https://swaroopwayadande.github.io/lockbyte.io/assets/screenshots/overview.png">
+
+  <link rel="stylesheet" href="./styles.css">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <!-- Inline icon sprite -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2.5"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+      <path d="M12 14.5v2.5"/>
+    </symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24">
+      <path d="M12 3 19 6v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3Z"/>
+      <path d="m8.7 12 2.2 2.2 4.4-4.5"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2"/>
+      <path d="M3.5 20a5.5 5.5 0 0 1 11 0"/>
+      <path d="M16 5.2a3.2 3.2 0 0 1 0 6.1"/>
+      <path d="M17.4 14.2A5.5 5.5 0 0 1 20.5 19"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <circle cx="8" cy="15" r="4"/>
+      <path d="m11 12 8.5-8.5"/>
+      <path d="m16 7 2.5 2.5"/>
+      <path d="m18.5 4.5 2 2"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <circle cx="18" cy="5" r="2.5"/>
+      <circle cx="6" cy="12" r="2.5"/>
+      <circle cx="18" cy="19" r="2.5"/>
+      <path d="m8.2 10.8 7.6-4.4"/>
+      <path d="m8.2 13.2 7.6 4.4"/>
+    </symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24">
+      <path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>
+    </symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+      <path d="m7 9 3 3-3 3"/>
+      <path d="M12.5 15H17"/>
+    </symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="5" rx="2"/>
+      <path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/>
+      <path d="M10 13h4"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2"/>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+      <path d="m13 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 4h6v6"/>
+      <path d="M20 4 10 14"/>
+      <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.5-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.6-2.8 5.5-5.5 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Lockbyte — back to top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="14" fill="#f7f8f5"/>
+          <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#dce3de" stroke-width="2"/>
+          <path d="M32 8 52 15.5V31c0 11.4-7.7 20-20 25.5C19.7 51 12 42.4 12 31V15.5L32 8Z" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="23" y="32" width="18" height="14" rx="3" fill="none" stroke="#0f766e" stroke-width="3.5"/>
+          <path d="M28 32v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="32" cy="38" r="2" fill="#0f766e"/>
+          <path d="M32 40.5v2.5" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>Lockbyte</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#quick-start">Quick start</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-github" href="https://github.com/swaroopwayadande/Lockbyte">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Self-hostable · Secure file sharing &amp; threat detection</p>
+          <h1 id="hero-title">Share Freely.<span class="accent">Protect Relentlessly.</span></h1>
+          <p class="hero-lead">Lockbyte is a self-hostable personal cloud drive with optional organization workspaces. Files are encrypted, validated and malware-scanned; a separate host monitor watches for suspicious process execution, and encrypted backups make recovery possible.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/swaroopwayadande/Lockbyte">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>
+              View on GitHub
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#quick-start">
+              Quick start
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </div>
+          <ul class="tech-list" aria-label="Technology stack">
+            <li>React + Vite</li>
+            <li>Node.js + Express</li>
+            <li>MongoDB</li>
+            <li>Redis</li>
+            <li>Socket.IO</li>
+            <li>ClamAV</li>
+            <li>Python monitor</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="browser-shot">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dot dot-red"></span>
+              <span class="browser-dot dot-amber"></span>
+              <span class="browser-dot dot-green"></span>
+              <span class="browser-url">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg>
+                Lockbyte · Overview
+              </span>
+            </div>
+            <img src="./assets/screenshots/overview.png" width="1440" height="1280" fetchpriority="high" decoding="async" alt="Lockbyte Overview dashboard showing security event totals, a 14-day events chart, alert severity distribution, recent security incidents and a workspace summary using demo data.">
+          </figure>
+        </div>
+      </div>
+
+      <div class="container hero-stats">
+        <dl class="stats" aria-label="Automated test results">
+          <div>
+            <dt>Backend tests</dt>
+            <dd>40 <span class="stat-unit">passed</span></dd>
+          </div>
+          <div>
+            <dt>Frontend tests</dt>
+            <dd>14 <span class="stat-unit">passed</span></dd>
+          </div>
+          <div>
+            <dt>Process monitor</dt>
+            <dd>12 <span class="stat-unit">passed</span></dd>
+          </div>
+          <div>
+            <dt>Backup engine</dt>
+            <dd>5 <span class="stat-unit">passed</span></dd>
+          </div>
+          <div class="stats-total">
+            <dt>Total automated tests</dt>
+            <dd>71</dd>
+          </div>
+        </dl>
+        <p class="stats-note">Counts verified by running <code>npm test</code>, <code>npm run test:monitor</code> and <code>npm run test:backup</code> in this repository. Live checks also verified ClamAV/EICAR detection, streamed downloads and a MongoDB backup/restore drill.</p>
+      </div>
+    </section>
+
+    <!-- Key features -->
+    <section class="section section-light" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">Key features</p>
+          <h2 id="features-title">A drive built around the secure path</h2>
+          <p>File sharing and security telemetry live in the same product: encryption and scanning happen before release, while activity becomes audit records, alerts and dashboards.</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="card feature">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></div>
+            <h3>Encrypted at rest</h3>
+            <p>Every file gets its own AES-256-GCM data key, wrapped by a configurable KEK. 1 MiB chunks are individually authenticated, with key versioning and rotation.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield-check"></use></svg></div>
+            <h3>Fail-closed malware pipeline</h3>
+            <p>Uploads are validated, encrypted into quarantine and scanned by ClamAV before release. Only CLEAN files become downloadable or shareable; errors never count as clean.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg></div>
+            <h3>Personal &amp; org workspaces</h3>
+            <p>A private workspace for every user, plus organizations joined through single-use, email-bound invitations. Membership roles and tenant isolation are enforced server-side.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"></use></svg></div>
+            <h3>MFA &amp; hardened sessions</h3>
+            <p>TOTP MFA with QR setup and single-use recovery codes, bcrypt password hashing, short-lived JWTs, rotating refresh tokens with reuse detection, and CSRF protection.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg></div>
+            <h3>Controlled sharing</h3>
+            <p>Direct viewer/editor permissions, revocation, and token-gated links that can expire, require a password, and enforce download limits.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg></div>
+            <h3>Detection, audit &amp; alerts</h3>
+            <p>Configurable rules turn real auth and file activity into security events. An append-only audit log supports filters and CSV export, with Socket.IO notifications scoped to user and workspace rooms.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-terminal"></use></svg></div>
+            <h3>Host process monitor</h3>
+            <p>A separate Python service watches process execution via auditd (preferred) or a psutil fallback, redacts sensitive arguments, and sends alerts to the Security Center over local IPC.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-archive"></use></svg></div>
+            <h3>Encrypted backups &amp; restore</h3>
+            <p>AES-256-GCM backups of MongoDB and encrypted file storage, verified immediately against auth tags, manifest, paths and SHA-256, with retention and safe restore drills.</p>
+          </article>
+        </div>
+
+        <div class="extras" aria-labelledby="extras-title">
+          <h3 id="extras-title">Also in the box</h3>
+          <ul class="extras-list">
+            <li>Multi-file drag-and-drop uploads with progress</li>
+            <li>Folders, search, duplicate detection and trash / soft-delete</li>
+            <li>Categorized allowlist of 85 extensions by default</li>
+            <li>Disk-backed uploads and streamed downloads</li>
+            <li>Admin dashboard with real MongoDB aggregations and Recharts analytics</li>
+            <li>Docker Compose stack definitions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section section-tint" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">Screenshots</p>
+          <h2 id="screenshots-title">See it running</h2>
+          <p>Captured from the actual Lockbyte UI. The workspace shown uses seeded demo data.</p>
+        </header>
+
+        <div class="shot-grid">
+          <figure class="shot">
+            <a class="shot-media" href="./assets/screenshots/overview.png" aria-label="Open full-size Overview screenshot">
+              <img src="./assets/screenshots/overview.png" width="1440" height="1280" loading="lazy" decoding="async" alt="Lockbyte Overview dashboard with security event totals, a 14-day events chart, alert severity distribution, recent incidents and workspace summary.">
+              <span class="shot-hint" aria-hidden="true">Open full size</span>
+            </a>
+            <figcaption>
+              <strong>Overview</strong>
+              Security event totals, alert severity, recent incidents and a workspace summary computed from backend data.
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-media" href="./assets/screenshots/my-files.png" aria-label="Open full-size My Files screenshot">
+              <img src="./assets/screenshots/my-files.png" width="1440" height="1280" loading="lazy" decoding="async" alt="Lockbyte My Files page showing folders, file rows with types and sizes, and CLEAN and QUARANTINED scan statuses.">
+              <span class="shot-hint" aria-hidden="true">Open full size</span>
+            </a>
+            <figcaption>
+              <strong>My Files</strong>
+              Folders and files with scan states, sizes, upload dates, and download, share, preview and delete actions.
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <a class="shot-media" href="./assets/screenshots/admin-dashboard.png" aria-label="Open full-size Admin dashboard screenshot">
+              <img src="./assets/screenshots/admin-dashboard.png" width="1440" height="1280" loading="lazy" decoding="async" alt="Lockbyte Administration dashboard with user, file, storage and link totals, recent activity volume, risk indicators and audit records.">
+              <span class="shot-hint" aria-hidden="true">Open full size</span>
+            </a>
+            <figcaption>
+              <strong>Admin dashboard</strong>
+              Organization-wide totals, recent activity volume, risk indicators and the latest audit events.
+            </figcaption>
+          </figure>
+        </div>
+        <p class="fineprint">Screenshots were captured from the running app with demo workspace data (<code>scripts/demo/</code>). Names and figures shown are sample data, not real users.</p>
+      </div>
+    </section>
+
+    <!-- Security design -->
+    <section class="section section-dark" id="security" aria-labelledby="security-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">Security design</p>
+          <h2 id="security-title">Fail closed, verify everything, trust the server</h2>
+          <p>The server never relies on the browser for authorization, and an uploaded file is never released until it has been validated, encrypted and scanned.</p>
+        </header>
+
+        <div class="security-grid">
+          <article class="security-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"></use></svg></div>
+            <h3>Identity &amp; sessions</h3>
+            <ul>
+              <li>bcrypt (cost 12) password hashing and progressive lockout.</li>
+              <li>TOTP MFA with encrypted seeds, QR setup, bcrypt-hashed recovery codes and reauthentication to disable.</li>
+              <li>15-minute JWT access tokens; refresh tokens are SHA-256 hashed, rotated on every use, and revoked as a whole family on replay.</li>
+              <li>HttpOnly/Secure/SameSite cookies and CSRF double-submit tokens.</li>
+            </ul>
+          </article>
+
+          <article class="security-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"></use></svg></div>
+            <h3>Server-side authorization</h3>
+            <ul>
+              <li>Membership and workspace checks on every route, with resource-level authorization on every file operation.</li>
+              <li>Queries are scoped to the authenticated workspace; cross-workspace requests return 404.</li>
+              <li>Role and ownership decisions come from backend state, never from the client.</li>
+            </ul>
+          </article>
+
+          <article class="security-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield-check"></use></svg></div>
+            <h3>Upload validation</h3>
+            <ul>
+              <li>Categorized extension policy (85 extensions by default), declared MIME checks, magic-byte detection and UTF-8 validation.</li>
+              <li>Archive entry, expanded-size, ratio and depth limits; path traversal, symlinks and encrypted archives are rejected.</li>
+              <li>High-risk types are off by default; SVG, HTML, code and scripts are download-only.</li>
+            </ul>
+          </article>
+
+          <article class="security-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"></use></svg></div>
+            <h3>Fail-closed malware handling</h3>
+            <ul>
+              <li>Encrypted quarantine before release; a file becomes CLEAN only after a successful scan verdict from every enabled engine.</li>
+              <li>Scanner errors are never treated as clean. Infected files stay encrypted in quarantine and raise a malware event.</li>
+              <li>Admin-only rescan and quarantine operations; downloads and shares require a CLEAN file in permanent storage.</li>
+            </ul>
+          </article>
+
+          <article class="security-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lock"></use></svg></div>
+            <h3>Encryption at rest</h3>
+            <ul>
+              <li>Per-file AES-256-GCM with a unique random DEK wrapped by a KEK from <code>FILE_ENCRYPTION_MASTER_KEY</code>.</li>
+              <li>Each 1 MiB chunk has its own IV and GCM tag; AAD binds tags to the file ID and chunk index.</li>
+              <li>Key versions support rotation and re-wrapping DEKs without touching ciphertext. Keys are never sent to the client or logged.</li>
+            </ul>
+          </article>
+
+          <article class="security-card">
+            <div class="icon-box"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-archive"></use></svg></div>
+            <h3>Audit, detection &amp; backups</h3>
+            <ul>
+              <li>Append-only audit records at the Mongoose layer, with no update or delete routes.</li>
+              <li>Deterministic detection rules for failed logins, MFA failures, excessive downloads, unauthorized access, mass deletes, privilege changes, malware, expired links and process execution.</li>
+              <li>Backups are encrypted with AES-256-GCM and a separately stored passphrase, with path-traversal checks on restore.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="proof-grid">
+          <div class="proof-card">
+            <p class="proof-label">Verified in live checks</p>
+            <ul class="check-list">
+              <li>Live ClamAV 1.4.6 clean scan and EICAR detection (<code>Eicar-Test-Signature FOUND</code>); the infected upload was blocked with HTTP 403.</li>
+              <li>Live API flow: personal registration, clean upload, EICAR upload and blocked download.</li>
+              <li>Streamed download verified with content matching and zero temporary leftovers.</li>
+              <li>Live MongoDB backup → verify → file restore → database restore, checked against a separate test database.</li>
+            </ul>
+            <p class="proof-note">Live checks used the EICAR test file; no real malware was executed.</p>
+          </div>
+          <aside class="proof-card proof-aside" aria-labelledby="scope-aside-title">
+            <p class="proof-label" id="scope-aside-title">Honest scope</p>
+            <p>ClamAV is signature-based and cannot guarantee malware-free files or detect zero-days. An independent penetration test has not been performed yet. Uploaded scripts and executables are never executed by Lockbyte.</p>
+            <a class="proof-link" href="#limitations">
+              Read the known limitations
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section section-light" id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">Architecture</p>
+          <h2 id="architecture-title">Small enough to self-host, layered for defense in depth</h2>
+          <p>A React single-page client talks to an Express API, with MongoDB for state, optional Redis for shared counters, ClamAV for scanning, and a separate Python service for host process monitoring.</p>
+        </header>
+
+        <div class="arch-layout">
+          <div class="arch-map" aria-label="Architecture components and connections">
+            <div class="arch-tier">
+              <div class="arch-node">
+                <span class="arch-tag">client/</span>
+                <h3>React + Vite + Tailwind</h3>
+                <p>REST over HTTPS/JSON with CSRF tokens and cookies, plus Socket.IO for live notifications.</p>
+              </div>
+              <div class="arch-arrow" aria-hidden="true">
+                <span>HTTPS / JSON · Socket.IO</span>
+                <span class="arrow-glyph">→</span>
+              </div>
+              <div class="arch-node arch-node-api">
+                <span class="arch-tag">server/</span>
+                <h3>Express API</h3>
+                <p>Auth, workspaces, files, folders, shares, audit, detection, notifications and admin operations.</p>
+              </div>
+            </div>
+
+            <p class="arch-group-label">API connects to</p>
+
+            <div class="arch-services">
+              <div class="arch-node">
+                <h3>MongoDB</h3>
+                <p>Users, organizations, memberships, files, folders, links, scans, security events and audit logs via Mongoose.</p>
+              </div>
+              <div class="arch-node">
+                <h3>Redis <span class="arch-optional">optional</span></h3>
+                <p>Shared rate-limit and detection counters. Without it, an in-process fallback is single-instance only.</p>
+              </div>
+              <div class="arch-node">
+                <h3>ClamAV</h3>
+                <p>Signature scanning over a private TCP connection using <code>zINSTREAM</code>.</p>
+              </div>
+              <div class="arch-node">
+                <h3>Socket.IO</h3>
+                <p>Real-time notifications scoped to authenticated user and organization rooms.</p>
+              </div>
+            </div>
+
+            <p class="arch-group-label">Separate services &amp; storage</p>
+
+            <div class="arch-support-grid">
+              <div class="arch-node">
+                <span class="arch-tag">security/<wbr>process_monitor/</span>
+                <h3>Python process monitor</h3>
+                <p>auditd EXECVE collector or psutil fallback; local Unix socket IPC; no public listener.</p>
+              </div>
+              <div class="arch-node">
+                <span class="arch-tag">storage/</span>
+                <h3>Encrypted storage</h3>
+                <p><code>quarantine/</code> for encrypted uploads awaiting scans and <code>files/</code> for released ciphertext.</p>
+              </div>
+              <div class="arch-node">
+                <span class="arch-tag">scripts/backup/</span>
+                <h3>Backup engine</h3>
+                <p>Encrypted, verified archives of MongoDB and encrypted file storage, with retention and restore.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pipeline-card">
+            <h3 class="pipeline-heading">Upload path, step by step</h3>
+            <p class="pipeline-sub">The secure path is the default path: nothing is released until every check passes.</p>
+            <ol class="pipeline">
+              <li>
+                <h3>Disk-backed upload</h3>
+                <p>Multer writes the upload to <code>storage/temp</code> on disk; files are never fully buffered in RAM.</p>
+              </li>
+              <li>
+                <h3>Validation</h3>
+                <p>Filename, extension/category policy, declared MIME, magic bytes, UTF-8 for text and archive metadata are checked.</p>
+              </li>
+              <li>
+                <h3>Streaming encryption</h3>
+                <p>AES-256-GCM with a unique DEK per file writes ciphertext into <code>storage/quarantine</code> using 1 MiB authenticated chunks.</p>
+              </li>
+              <li>
+                <h3>Malware scan</h3>
+                <p>The ClamAV queue scans the plaintext temp file over a private <code>zINSTREAM</code> connection with bounded concurrency.</p>
+              </li>
+              <li>
+                <h3>Release only when CLEAN</h3>
+                <p>Encrypted bytes move to <code>storage/files</code> only after a CLEAN verdict. <code>INFECTED</code>, <code>ERROR</code>, <code>SKIPPED_DEV</code> and scanning states are never downloadable or shareable.</p>
+              </li>
+              <li>
+                <h3>Temporary plaintext deleted</h3>
+                <p>Disposable plaintext is removed in all paths. Scheduled and manual rescans decrypt to a temporary path, scan again, and either release or quarantine the file.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick start -->
+    <section class="section section-tint" id="quick-start" aria-labelledby="quickstart-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">Quick start</p>
+          <h2 id="quickstart-title">Run Lockbyte locally</h2>
+          <p>From clone to running app. The API listens on port 5000 and the SPA on port 5173.</p>
+        </header>
+
+        <div class="quick-grid">
+          <div class="quick-sidebar">
+            <div class="prereq-box">
+              <h3>Before you start</h3>
+              <ul class="prereq-list">
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span><strong>Node.js 20+</strong> and npm</span></li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span><strong>MongoDB</strong> (local or hosted) — required</span></li>
+                <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span><strong>Redis and ClamAV</strong> — optional for development, required in production</span></li>
+              </ul>
+            </div>
+
+            <div class="note-card">
+              <strong>Start MongoDB first.</strong> Without MongoDB the app will not start. Without Redis or ClamAV, the backend uses clearly labelled development fallbacks; production refuses to start with those fallbacks.
+            </div>
+
+            <div class="note-card">
+              <strong>First account.</strong> Open <code>http://localhost:5173</code>, register the first account, and it becomes <code>ADMIN</code>. Then upload a file.
+            </div>
+
+            <div class="note-card note-card-muted">
+              <strong>Docker.</strong> Compose definitions for MongoDB, Redis, ClamAV, server, client and the process monitor are included in the repo. Not all images were built in the verification environment; see the <a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/DOCKER_GUIDE.md">Docker guide</a>.
+            </div>
+          </div>
+
+          <div class="quick-stack">
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-title">1 · Clone &amp; configure</span>
+                <button class="copy-btn" type="button" data-copy="cmd-clone" aria-label="Copy clone and configure commands">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+              <pre tabindex="0"><code id="cmd-clone">git clone https://github.com/swaroopwayadande/Lockbyte.git
+cd Lockbyte
+npm run setup
+cp .env.example .env</code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-title">2 · Generate secrets for .env</span>
+                <button class="copy-btn" type="button" data-copy="cmd-secrets" aria-label="Copy secret generation commands">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+              <pre tabindex="0"><code id="cmd-secrets">openssl rand -base64 48   # FILE_ENCRYPTION_MASTER_KEY
+openssl rand -hex 32      # JWT_ACCESS_SECRET</code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-title">3 · Start development</span>
+                <button class="copy-btn" type="button" data-copy="cmd-dev" aria-label="Copy development start command">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+              <pre tabindex="0"><code id="cmd-dev">npm run dev</code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span class="code-title">4 · Run the test suites</span>
+                <button class="copy-btn" type="button" data-copy="cmd-tests" aria-label="Copy test commands">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+              <pre tabindex="0"><code id="cmd-tests">npm test
+npm run test:monitor
+npm run test:backup</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Known limitations -->
+    <section class="section section-warm" id="limitations" aria-labelledby="limitations-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-eyebrow">Known limitations</p>
+          <h2 id="limitations-title">What works, what is partial, and what is not here yet</h2>
+          <p>An honest scope, taken from <a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/KNOWN_LIMITATIONS.md">docs/KNOWN_LIMITATIONS.md</a>. Nothing partial is presented as finished.</p>
+        </header>
+
+        <div class="limit-grid">
+          <article class="limit-card partial">
+            <span class="limit-badge partial">Implemented, but partial</span>
+            <h3>Current constraints</h3>
+            <ul>
+              <li><strong>Process monitor.</strong> Prefers auditd, but the verification host used the psutil fallback, which can miss short-lived processes; health reports this explicitly. eBPF is not implemented.</li>
+              <li><strong>Backups.</strong> Native encrypted tar format to local destinations only. Restic/Borg adapters and remote object storage are planned. A live MongoDB backup/restore was verified against a separate test database.</li>
+              <li><strong>Key recovery.</strong> Relies on keeping the passphrase and optional <code>.env</code> separate. No HSM/KMS or automated escrow.</li>
+              <li><strong>Roles.</strong> Keep legacy names (<code>ADMIN/MANAGER/EMPLOYEE</code>) for compatibility; invitation roles map onto them.</li>
+              <li><strong>File versions &amp; resumable uploads.</strong> Not implemented. Duplicate detection, trash/soft-delete and folders are.</li>
+              <li><strong>Inline preview.</strong> Browser-native rendering for safe formats under a sandbox CSP; no Office document renderer or CDR.</li>
+              <li><strong>YARA &amp; detection roadmap.</strong> A YARA adapter and extensible engine interface exist, but YARA is optional and was not installed here. A tamper-evident audit chain and event correlation are planned.</li>
+            </ul>
+          </article>
+
+          <article class="limit-card planned">
+            <span class="limit-badge planned">Planned / not supported</span>
+            <h3>Not part of this version</h3>
+            <ul>
+              <li><strong>Automatic response actions.</strong> The process monitor never kills processes or deletes files automatically; this is disabled by design.</li>
+              <li><strong>Email/SMTP notifications, passwordless auth and external identity providers.</strong></li>
+              <li><strong>Object storage, multi-node / shared filesystem and Kubernetes.</strong></li>
+              <li><strong>Independent penetration test.</strong> Security tests cover common OWASP categories, but that is not a substitute for an external assessment.</li>
+            </ul>
+          </article>
+
+          <article class="limit-card caveats">
+            <span class="limit-badge caveats">Security caveats</span>
+            <h3>Keep in mind</h3>
+            <ul>
+              <li><strong>Signature scanning.</strong> ClamAV cannot guarantee malware-free files or detect zero-days.</li>
+              <li><strong>Encrypted archives.</strong> Password-protected and encrypted archives are rejected because they cannot be inspected.</li>
+              <li><strong>Active content.</strong> Uploaded scripts and executables are never executed by Lockbyte, but they are active content. Keep <code>HIGH_RISK_FILES_ENABLED=false</code> unless needed.</li>
+              <li><strong>Exposure.</strong> Do not expose the app directly to the internet; use a VPN or reverse proxy.</li>
+              <li><strong>Backups.</strong> A backup is only as good as a tested restore. Perform restore drills regularly.</li>
+              <li><strong>Detection rules.</strong> They are deterministic thresholds and heuristics, not behavioural or machine-learning analytics.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Lockbyte — back to top">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <rect width="64" height="64" rx="14" fill="#f7f8f5"/>
+              <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#dce3de" stroke-width="2"/>
+              <path d="M32 8 52 15.5V31c0 11.4-7.7 20-20 25.5C19.7 51 12 42.4 12 31V15.5L32 8Z" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="23" y="32" width="18" height="14" rx="3" fill="none" stroke="#0f766e" stroke-width="3.5"/>
+              <path d="M28 32v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="32" cy="38" r="2" fill="#0f766e"/>
+              <path d="M32 40.5v2.5" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>Lockbyte</span>
+          </a>
+          <p class="footer-tagline"><strong>Share Freely. Protect Relentlessly.</strong> A self-hostable secure file-sharing and threat-detection platform built with React, Node.js, Express, MongoDB, Redis, Socket.IO, ClamAV and Python.</p>
+        </div>
+
+        <nav class="footer-col" aria-labelledby="footer-project">
+          <h2 id="footer-project">Project</h2>
+          <ul>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte">GitHub repository</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/README.md">README</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/KNOWN_LIMITATIONS.md">Known limitations</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/TESTING.md">Testing</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/PROJECT_REPORT.md">Project report</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-labelledby="footer-docs">
+          <h2 id="footer-docs">Documentation</h2>
+          <ul>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/README.md">Documentation index</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/ARCHITECTURE.md">Architecture</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/SECURITY.md">Security controls</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/ENCRYPTION.md">Encryption</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/MALWARE_SCANNING.md">Malware scanning</a></li>
+            <li><a href="https://github.com/swaroopwayadande/Lockbyte/blob/main/docs/DOCKER_GUIDE.md">Docker guide</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Lockbyte · Share Freely. Protect Relentlessly.</p>
+        <p><a href="https://github.com/swaroopwayadande/Lockbyte">Source on GitHub</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+</body>
+</html>
